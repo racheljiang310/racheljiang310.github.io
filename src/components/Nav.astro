@@ -1,9 +1,10 @@
 ---
 import { site, nav } from '../data/site';
+// Links start with "/" so they also work from project pages.
 ---
 <nav>
   <div class="wrap">
-    <b>{site.name}</b>
-    <div class="scroll">{nav.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}</div>
+    <b><a href="/">{site.name}</a></b>
+    <div class="scroll">{nav.map((n) => <a href={`/#${n.id}`}>{n.label}</a>)}</div>
   </div>
 </nav>
