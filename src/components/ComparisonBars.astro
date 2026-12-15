@@ -1,0 +1,21 @@
+---
+// Horizontal bars on a log scale, so values that differ by orders of magnitude still fit.
+interface Props {
+  caption: string;
+  unit: string;
+  rows: { name: string; detail: string; value: number; mine: boolean }[];
+}
+const { caption, unit, rows } = Astro.props;
+const max = Math.log10(Math.max(...rows.map((r) => r.value))) + 1;
+const width = (v: number) => (((Math.log10(v) + 1) / max) * 100).toFixed(1) + '%';
+---
+<div class="cmp">
+  <div class="cap">{caption}</div>
+  {rows.map((r) => (
+    <div class="r">
+      <span>{r.name} <b>{r.detail}</b></span>
+      <div class:list={['b', { me: r.mine }]} style={`width:${width(r.value)}`} />
+      <span class="v">{r.value.toLocaleString('en-US')} {unit}</span>
+    </div>
+  ))}
+</div>

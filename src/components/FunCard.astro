@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<article class="orca">
+  <div class="tag">{d.category}</div>
+  <h3>{d.title}</h3>
+  {d.image && <img src={d.image.src} alt={d.image.alt} loading="lazy" />}
+  {d.ascii && <pre aria-hidden="true">{d.ascii.trimEnd()}</pre>}
+  <Content />
+  {d.links.map((l) => <a href={l.url}>{l.label}</a>)}
+</article>

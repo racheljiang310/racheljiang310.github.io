@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+---
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>
+        I’m a software engineer who likes working right at the boundary between code and hardware. I’m finishing an M.S. in
+        Electrical and Computer Engineering at Carnegie Mellon after a B.S. in Computer Science at UC Santa Barbara.
+      </p>
+      <p>
+        Most of my industry work has been test and integration software for things that fly: hardware-in-the-loop rigs at
+        Reliable Robotics, Starlink test orchestration and flight-reliability tooling at SpaceX, and operations software at
+        Blue Origin. At CMU I go further down the stack, writing lithography software for an open-source chip fab, designing
+        SRAM and CPU microarchitecture, and researching neuromorphic processors for RF signals.
+      </p>
+      <p>Outside of engineering, I’m usually out with a camera.</p>
+    </div>
+    <div class="seek">
+      <b>Looking for new grad roles</b>
+      <span>Starting May 2027 or later, in hardware–software integration, embedded and systems software, and semiconductor tools.</span>
+      <Button href={site.resume} primary newTab>View resume</Button>
+    </div>
+  </div>
+</section>

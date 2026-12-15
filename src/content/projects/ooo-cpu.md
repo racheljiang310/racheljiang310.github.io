@@ -1,0 +1,9 @@
+---
+title: Out-of-order CPU
+category: Hardware
+context: CMU Computer Architecture · Fall 2025
+order: 4
+tech: [SystemVerilog, C/C++, gem5]
+---
+- Superscalar out-of-order core in SystemVerilog with reorder buffer, issue queue and register renaming.
+- TAGE, perceptron, GShare and hybrid branch predictors plus MESI/MSI coherence models in C/C++; evaluated with gem5 and McPAT and profiled Snapdragon memory bottlenecks.

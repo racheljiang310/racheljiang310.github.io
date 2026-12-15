@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.section === 'projects' && !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+// One filter chip per category, in the order categories first appear.
+const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
+---
+<Section id="projects" title="Projects" lede="Things I've built from the transistor up to the file system.">
+  <div class="chips" role="group" aria-label="Filter projects">
+    {categories.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+  </div>
+  <div class="grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+</Section>
+
+<script>
+  // Show only the cards whose category matches the pressed chip.
+  const chips = document.querySelectorAll<HTMLButtonElement>('#projects [data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#projects .proj');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach((card) => (card.hidden = f !== 'All' && card.dataset.category !== f));
+    }),
+  );
+</script>

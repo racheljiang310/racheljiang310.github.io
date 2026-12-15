@@ -1,0 +1,28 @@
+---
+import { education, skills } from '../data/site';
+---
+<section class="band" id="education">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      {education.map((e) => (
+        <div class="edu">
+          <div class="s">{e.school}</div>
+          <div>{e.degree}</div>
+          <div class="m">{e.courses}</div>
+        </div>
+      ))}
+    </div>
+    <div>
+      <h2>Toolkit</h2>
+      <dl class="sk">
+        {skills.map((s) => (
+          <>
+            <dt>{s.area}</dt>
+            <dd>{s.items}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

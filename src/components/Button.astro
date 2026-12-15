@@ -1,0 +1,10 @@
+---
+// Pill-shaped link button. `primary` gives the filled style.
+interface Props {
+  href: string;
+  primary?: boolean;
+  newTab?: boolean;
+}
+const { href, primary = false, newTab = false } = Astro.props;
+---
+<a class:list={['btn', { p: primary }]} href={href} {...newTab ? { target: '_blank', rel: 'noopener' } : {}}><slot /></a>

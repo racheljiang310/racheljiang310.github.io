@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+interface Props {
+  job: CollectionEntry<'experience'>;
+}
+const { job } = Astro.props;
+const { Content } = await render(job);
+---
+<div class="job">
+  <div>
+    <div class="co">{job.data.company}</div>
+    <div class="when">{job.data.period} · {job.data.location}</div>
+  </div>
+  <div>
+    <h3>{job.data.role}</h3>
+    <Content />
+  </div>
+</div>
