@@ -1,8 +1,8 @@
 ---
-// The whole page, top to bottom. Reorder, add or remove sections here.
 import Base from '../layouts/Base.astro';
+import '../styles/layouts/editorial.css';
 import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
+import HeroPortrait from '../components/HeroPortrait.astro';
 import Stats from '../components/Stats.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
@@ -12,9 +12,9 @@ import Photography from '../components/Photography.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 ---
-<Base>
+<Base bodyClass="l-ed">
   <Nav />
-  <Hero />
+  <HeroPortrait />
   <Stats />
   <About />
   <Experience />

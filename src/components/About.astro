@@ -1,6 +1,10 @@
 ---
 import { site } from '../data/site';
 import Button from './Button.astro';
+interface Props {
+  seek?: boolean; // show the "Looking for new grad roles" box
+}
+const { seek = true } = Astro.props;
 ---
 <section class="band" id="about">
   <div class="wrap about">
@@ -18,10 +22,10 @@ import Button from './Button.astro';
       </p>
       <p>Outside of engineering, I’m usually out with a camera.</p>
     </div>
-    <div class="seek">
+    {seek && (<div class="seek">
       <b>Looking for new grad roles</b>
       <span>Starting May 2027 or later, in hardware–software integration, embedded and systems software, and semiconductor tools.</span>
       <Button href={site.resume} primary newTab>View resume</Button>
-    </div>
+    </div>)}
   </div>
 </section>

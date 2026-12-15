@@ -1,0 +1,89 @@
+/* Layout A: sidebar. A fixed dark profile column on the left, content scrolling on the right. */
+body.l-side {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.side .avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border: 3px solid var(--dark-acc);
+}
+.side h1 {
+  font-size: 44px;
+  font-weight: 400;
+}
+.side .role {
+  font-size: 18px;
+  color: var(--dark-mute);
+}
+.side .facts {
+  flex-direction: column;
+  gap: 2px;
+  color: var(--dark-mute);
+  font-size: 15px;
+}
+.side-nav {
+  position: static;
+  background: none;
+  border-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0;
+  border-top: 1px solid var(--dark-line);
+  padding-top: 12px;
+}
+.side-nav a {
+  text-decoration: none;
+  color: var(--dark-ink);
+  padding: 2px 0;
+  font-size: 17px;
+}
+.side-nav a:hover {
+  color: var(--dark-acc);
+}
+.side .btn {
+  border-color: var(--dark-mute);
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.side .btn:hover {
+  background: var(--dark-ink);
+  color: var(--dark-bg);
+}
+.l-side main .papers {
+  grid-template-columns: 1fr;
+}
+.l-side .stats .wrap {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  body.l-side {
+    display: block;
+  }
+  .side {
+    position: static;
+    height: auto;
+  }
+  .side-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+}

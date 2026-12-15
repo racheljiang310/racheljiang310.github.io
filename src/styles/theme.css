@@ -9,20 +9,20 @@
  */
 
 /* ---- 1. Fonts ------------------------------------------------------------ */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap");
 
 :root {
-  --font-display: "Fraunces", Georgia, serif; /* headings, big numbers */
-  --font-body: "Newsreader", Georgia, serif; /* paragraphs */
+  --font-display: "Playfair Display", Georgia, serif; /* headings, big numbers */
+  --font-body: "Source Serif 4", Georgia, serif; /* paragraphs */
   --font-mono: ui-monospace, Menlo, monospace; /* code-style text */
   --font-ui: system-ui, sans-serif; /* small tech tags */
 
   /* ---- 2. Palette (https://coolors.co/1c0f13-6e7e85-b7cece-bbbac6-e2e2e2) ---- */
-  --palette-1: #1c0f13; /* darkest: text, dark bands, dark-mode background */
-  --palette-2: #6e7e85; /* accent: links, tags, highlights */
-  --palette-3: #b7cece; /* highlight: research band, numbers on dark */
-  --palette-4: #bbbac6; /* soft: secondary text on dark, bars */
-  --palette-5: #e2e2e2; /* lightest: hero background, text on dark */
+  --palette-1: #151a2e; /* darkest: text, dark bands, dark-mode background */
+  --palette-2: #5b6690; /* accent: links, tags, highlights */
+  --palette-3: #d1aeab; /* highlight: research band, numbers on dark */
+  --palette-4: #e5d6d1; /* soft: secondary text on dark, bars */
+  --palette-5: #f6f2f0; /* lightest: hero background, text on dark */
 
   /* ---- 3. Roles ---------------------------------------------------------- */
   /* Main page (switches with light/dark mode) */
@@ -42,8 +42,5 @@
   --dark-acc: var(--palette-3);
   --dark-line: color-mix(in srgb, var(--palette-1) 75%, var(--palette-4));
 
-  /* Hero wafer illustration */
-  --wafer-light: var(--palette-3);
-  --wafer-dark: var(--palette-2);
   --shadow: color-mix(in srgb, var(--palette-1) 22%, transparent);
 }

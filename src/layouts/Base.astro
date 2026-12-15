@@ -2,6 +2,10 @@
 // Styles. Colors and fonts: src/styles/theme.css
 import '../styles/global.css';
 import { site } from '../data/site';
+interface Props {
+  bodyClass?: string;
+}
+const { bodyClass } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -11,7 +15,7 @@ import { site } from '../data/site';
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
   </head>
-  <body>
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>

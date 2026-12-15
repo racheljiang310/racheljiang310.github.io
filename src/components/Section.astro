@@ -1,19 +1,22 @@
 ---
-// A full-width band with a heading and an optional italic intro line.
-// `class` adds a variant (e.g. "res" for the teal research band); `inner` styles the content wrapper.
+// A full-width band: a header (heading + optional italic intro) and a body (the slot).
+// `class` adds a variant (e.g. "res" for the tinted research band).
 interface Props {
   id?: string;
   title?: string;
   lede?: string;
   class?: string;
-  inner?: string;
 }
-const { id, title, lede, class: variant, inner } = Astro.props;
+const { id, title, lede, class: variant } = Astro.props;
 ---
 <section class:list={['band', variant]} id={id}>
-  <div class:list={['wrap', inner]}>
-    {title && <h2>{title}</h2>}
-    {lede && <p class="lede">{lede}</p>}
-    <slot />
+  <div class="wrap sec">
+    {(title || lede) && (
+      <header class="sec-head">
+        {title && <h2>{title}</h2>}
+        {lede && <p class="lede">{lede}</p>}
+      </header>
+    )}
+    <div class="sec-body"><slot /></div>
   </div>
 </section>
