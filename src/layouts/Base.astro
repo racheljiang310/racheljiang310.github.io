@@ -1,5 +1,6 @@
 ---
-// Styles. Colors and fonts: src/styles/theme.css
+// Page shell: <head>, the saved light/dark choice, and global styles.
+// Colors and fonts live in src/styles/theme.css.
 import '../styles/global.css';
 import { site } from '../data/site';
 interface Props {
@@ -16,6 +17,15 @@ const { title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ${site.title}` : site.title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#181923" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Apply a saved light/dark choice before the page paints, to avoid a flash.
+      try {
+        const t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
     <slot />

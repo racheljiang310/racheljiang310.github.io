@@ -4,7 +4,7 @@
 // the body is the write-up's Markdown.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Nav from '../../components/Nav.astro';
+import Sidebar from '../../components/Sidebar.astro';
 import Contact from '../../components/Contact.astro';
 import { getWriteups } from '../../lib/projects';
 
@@ -20,8 +20,9 @@ const d = project.data;
 const { Content } = await render(writeup);
 ---
 <Base title={d.title} description={writeup.data.subtitle}>
-  <Nav />
-  <main class="band writeup">
+  <Sidebar />
+  <main>
+  <section class="band writeup">
     <article class="wrap">
       <a class="back" href="/#projects">← All projects</a>
       <header>
@@ -35,6 +36,7 @@ const { Content } = await render(writeup);
       <div class="prose"><Content /></div>
       <a class="back" href="/#projects">← All projects</a>
     </article>
-  </main>
+  </section>
   <Contact />
+  </main>
 </Base>

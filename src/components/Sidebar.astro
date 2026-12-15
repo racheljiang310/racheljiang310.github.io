@@ -1,0 +1,38 @@
+---
+// The frosted sidebar (on every page): name, one-line intro, section links, profile links and the light/dark toggle.
+import { site, nav } from '../data/site';
+import Links from './Links.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+<aside class="side">
+  <div class="mark">
+    <span class="sun" aria-hidden="true"></span>
+    <h1><a class="home" href="/">{site.name}</a></h1>
+  </div>
+  <div class="side-body">
+    <p class="role">{site.tagline}</p>
+    <nav class="side-nav" aria-label="Sections">{nav.map((n) => <a href={`/#${n.id}`} data-tab={n.id}>{n.label}</a>)}</nav>
+    <div class="side-foot">
+      <Links />
+      <ThemeToggle />
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Highlight the nav link for the section currently on screen.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')].map((a) => [a.dataset.tab, a]));
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a, id) => a.setAttribute('aria-current', String(id === e.target.id)));
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = id && document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+</script>

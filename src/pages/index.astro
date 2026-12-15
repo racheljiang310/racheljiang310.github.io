@@ -1,9 +1,8 @@
 ---
-// The whole page, top to bottom. Reorder, add or remove sections here.
+// The whole page: the sidebar, then each section as a panel. Reorder, add or remove sections here,
+// and keep `nav` in src/data/site.ts in the same order.
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Stats from '../components/Stats.astro';
+import Sidebar from '../components/Sidebar.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
 import Research from '../components/Research.astro';
@@ -13,14 +12,14 @@ import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 ---
 <Base>
-  <Nav />
-  <Hero />
-  <Stats />
-  <About />
-  <Experience />
-  <Research />
-  <Projects />
-  <Photography />
-  <Education />
-  <Contact />
+  <Sidebar />
+  <main>
+    <About />
+    <Experience />
+    <Research />
+    <Projects />
+    <Photography />
+    <Education />
+    <Contact />
+  </main>
 </Base>

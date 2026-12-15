@@ -1,49 +1,61 @@
 /*
- * THEME: the only file you need to edit to change colors and fonts.
+ * THEME: the one file to edit for colors and fonts.
  *
- * 1. Fonts: change the Google Fonts URL and the two font names below.
- * 2. Palette: swap the five --palette-* colors (e.g. paste from coolors.co).
- * 3. Roles (optional): fine-tune which palette color each part of the page uses.
- *    light-dark(A, B) means A in light mode, B in dark mode.
- *    color-mix(...) blends two colors, so tints follow the palette automatically.
+ * Every color is written light-dark(LIGHT, DARK): the first value is used in light mode,
+ * the second in dark mode. The site follows the visitor's system setting, and the
+ * sun/moon button in the sidebar lets them override it.
  */
 
-/* ---- 1. Fonts ------------------------------------------------------------ */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap");
+/* ---- Fonts --------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap");
 
 :root {
-  --font-display: "Fraunces", Georgia, serif; /* headings, big numbers */
-  --font-body: "Newsreader", Georgia, serif; /* paragraphs */
-  --font-mono: ui-monospace, Menlo, monospace; /* code-style text */
-  --font-ui: system-ui, sans-serif; /* small tech tags */
+  color-scheme: light dark;
 
-  /* ---- 2. Palette (https://coolors.co/1c0f13-6e7e85-b7cece-bbbac6-e2e2e2) ---- */
-  --palette-1: #1c0f13; /* darkest: text, dark bands, dark-mode background */
-  --palette-2: #6e7e85; /* accent: links, tags, highlights */
-  --palette-3: #b7cece; /* highlight: research band, numbers on dark */
-  --palette-4: #bbbac6; /* soft: secondary text on dark, bars */
-  --palette-5: #e2e2e2; /* lightest: hero background, text on dark */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* headings */
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* text */
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --head-weight: 500; /* headings */
+  --body-weight: 350; /* paragraphs: light, never bold */
+  --strong-weight: 500; /* bold words inside paragraphs */
+  --head-tracking: -0.02em;
+  --text-case: lowercase; /* lowercase | none: set to none to show text as written */
 
-  /* ---- 3. Roles ---------------------------------------------------------- */
-  /* Main page (switches with light/dark mode) */
-  --bg: light-dark(color-mix(in srgb, var(--palette-5) 40%, white), var(--palette-1));
-  --ink: light-dark(var(--palette-1), var(--palette-5));
-  --mute: light-dark(color-mix(in srgb, var(--palette-2) 80%, var(--palette-1)), var(--palette-4));
-  --acc: light-dark(var(--palette-2), var(--palette-3));
-  --line: light-dark(color-mix(in srgb, var(--palette-4) 55%, white), color-mix(in srgb, var(--palette-1) 80%, var(--palette-4)));
-  --soft: light-dark(var(--palette-5), color-mix(in srgb, var(--palette-1) 92%, white));
-  --card: light-dark(white, color-mix(in srgb, var(--palette-1) 92%, var(--palette-4)));
-  --band: light-dark(var(--palette-3), color-mix(in srgb, var(--palette-1) 85%, var(--palette-4)));
+  /* ---- Pastel palette (washi paper, sakura, wisteria, matcha, sky) -------- */
+  --washi: #f7f4ef;
+  --sumi: #3b3843; /* soft ink, not pure black */
+  --sakura: #f2c9d0;
+  --wisteria: #cfc6ec;
+  --matcha: #cfe0c3;
+  --sora: #c7dceb;
 
-  /* Dark bands (stats strip, footer): dark in both modes */
-  --dark-bg: var(--palette-1);
-  --dark-ink: var(--palette-5);
-  --dark-mute: var(--palette-4);
-  --dark-acc: var(--palette-3);
-  --dark-line: color-mix(in srgb, var(--palette-1) 75%, var(--palette-4));
+  /* ---- Roles --------------------------------------------------------------- */
+  --bg: light-dark(var(--washi), #181923); /* page background */
+  --card: light-dark(#fdfcfa, #20212d); /* panels */
+  --side: light-dark(rgb(253 252 250 / 0.75), rgb(32 33 45 / 0.75)); /* frosted sidebar */
+  --ink: light-dark(var(--sumi), #ebe7f0); /* main text */
+  --mute: light-dark(#86818f, #a29eae); /* secondary text */
+  --line: light-dark(#ece6de, #31323f); /* hairlines */
+  --soft: light-dark(#f1ebe4, #313242); /* tags, link tiles */
+  --acc: light-dark(#7d72ad, #cdc3f2); /* small labels and links (wisteria) */
+  --seal: var(--sakura); /* the sun dot, bars, accent line */
+  --btn-bg: light-dark(#ebe4f7, #3a3552); /* filled buttons (pale wisteria) */
+  --btn-ink: light-dark(var(--sumi), #ebe7f0);
+  --btn-hover: light-dark(#e0d6f3, #463f62);
 
-  /* Hero wafer illustration */
-  --wafer-light: var(--palette-3);
-  --wafer-dark: var(--palette-2);
-  --shadow: color-mix(in srgb, var(--palette-1) 22%, transparent);
+  /* Pastel tints for tags, one per project category */
+  --tint-1: light-dark(#fbe7ea, #3d2c33); /* sakura */
+  --tint-2: light-dark(#ece7f8, #322e47); /* wisteria */
+  --tint-3: light-dark(#e6efdf, #2b3a2e); /* matcha */
+  --tint-4: light-dark(#e3eef5, #28364a); /* sky */
+
+  --radius: 22px; /* panel corners */
+  --radius-sm: 14px; /* image corners */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* soft ease-out for every motion */
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

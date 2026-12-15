@@ -1,0 +1,15 @@
+---
+// GitHub / LinkedIn / Resume / Email buttons, reused by every layout.
+import { site } from '../data/site';
+import Button from './Button.astro';
+interface Props {
+  work?: boolean; // include the "See my work" button
+}
+const { work = false } = Astro.props;
+---
+<div class="btns">
+  {work && <Button href="#projects" primary>See my work</Button>}
+  <Button href={site.github}>GitHub</Button>
+  <Button href={site.linkedin}>LinkedIn</Button>
+  <Button href={site.resume} newTab>Resume</Button>
+</div>
