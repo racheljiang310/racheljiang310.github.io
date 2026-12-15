@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<article class="proj" data-category={d.category}>
+  {d.image && <img src={d.image.src} alt={d.image.alt} loading="lazy" />}
+  <div class="top"><span class="tag">{d.category}</span><span>{d.context}</span></div>
+  <h3>{d.title}</h3>
+  <Content />
+  {d.links.length > 0 && <div class="plinks">{d.links.map((l) => <a class="plink" href={l.url}>{l.label}</a>)}</div>}
+  <div class="stack-l">{d.tech.map((t) => <span>{t}</span>)}</div>
+</article>

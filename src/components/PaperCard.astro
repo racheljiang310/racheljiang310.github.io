@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import ComparisonBars from './ComparisonBars.astro';
+interface Props {
+  paper: CollectionEntry<'research'>;
+}
+const { paper } = Astro.props;
+const d = paper.data;
+const { Content } = await render(paper);
+---
+<article class="paper">
+  <div class="st">{d.status}</div>
+  <h3>{d.url ? <a href={d.url}>{d.title}</a> : d.title}</h3>
+  <div class="lab">{d.lab}</div>
+  {d.image && <img class="shot" src={d.image.src} alt={d.image.alt} />}
+  <div class="big">{d.highlight.value}<small>{d.highlight.label}</small></div>
+  {d.comparison && <ComparisonBars {...d.comparison} />}
+  <Content />
+  <div class="pend">
+    {d.links.map((l, i) => (
+      <>
+        {i > 0 && ' · '}
+        <a href={l.url}>{l.label}</a>
+      </>
+    ))}
+    {d.note && ` · ${d.note}`}
+  </div>
+</article>

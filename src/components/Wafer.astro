@@ -1,0 +1,33 @@
+---
+// Decorative silicon wafer for the hero. The die grid is computed at build time.
+const size = 44;
+const dies: { x: number; y: number; lit: boolean }[] = [];
+for (let x = 30; x < 570; x += size) {
+  for (let y = 30; y < 570; y += size) {
+    const cx = x + size / 2 - 300;
+    const cy = y + size / 2 - 300;
+    if (cx * cx + cy * cy < 255 * 255) dies.push({ x, y, lit: (x * 7 + y * 13) % 11 === 0 });
+  }
+}
+---
+<svg viewBox="0 0 600 600" aria-hidden="true">
+  <defs>
+    <clipPath id="wc"><circle cx="300" cy="300" r="270" /></clipPath>
+    <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7cece" /><stop offset="1" stop-color="#6e7e85" />
+    </linearGradient>
+  </defs>
+  <circle cx="318" cy="318" r="270" fill="#1c0f13" opacity=".10" />
+  <circle cx="300" cy="300" r="270" fill="url(#wg)" />
+  <g clip-path="url(#wc)">
+    {dies.map((d) => (
+      <>
+        <rect x={d.x + 3} y={d.y + 3} width={size - 6} height={size - 6} rx="2" fill="#fff" fill-opacity={d.lit ? 0.9 : 0.22} />
+        <rect x={d.x + 3} y={d.y + 3} width={size - 6} height="4" fill="#fff" fill-opacity=".18" />
+      </>
+    ))}
+  </g>
+  <path d="M232 568 L368 568 L360 572 L240 572Z" fill="#fff" opacity=".5" />
+  <circle cx="300" cy="300" r="270" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" />
+  <path d="M80 180 A270 270 0 0 1 300 30" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" />
+</svg>

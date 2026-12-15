@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+const links = [
+  { label: 'Email', text: site.email, href: `mailto:${site.email}` },
+  { label: 'LinkedIn', text: 'in/rachel-r-jiang', href: site.linkedin },
+  { label: 'GitHub', text: 'racheljiang310', href: site.github },
+  { label: 'Resume', text: 'Download PDF', href: site.resume, newTab: true },
+];
+const year = new Date().getFullYear();
+---
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I’m looking for new grad roles starting May 2027 or later. Email or LinkedIn is the best way to reach me.</p>
+    <div class="links">
+      {links.map((l) => (
+        <a href={l.href} {...l.newTab ? { target: '_blank', rel: 'noopener' } : {}}>
+          <small>{l.label}</small>
+          <strong>{l.text}</strong>
+        </a>
+      ))}
+    </div>
+    <p class="fine">© {year} {site.name}</p>
+  </div>
+</footer>

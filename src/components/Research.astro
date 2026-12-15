@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import PaperCard from './PaperCard.astro';
+const papers = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+<Section
+  id="research"
+  class="res"
+  title="Research"
+  lede="Neuromorphic computing for RF signals, and open-source tools for making chips outside a commercial fab."
+>
+  <div class="papers">{papers.map((paper) => <PaperCard paper={paper} />)}</div>
+</Section>
