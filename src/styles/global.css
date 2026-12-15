@@ -181,6 +181,7 @@ a:focus-visible {
   height: auto;
 }
 .art img {
+  z-index: 1;
   position: absolute;
   left: 6%;
   bottom: 7%;
