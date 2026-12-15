@@ -4,8 +4,9 @@ import '../styles/global.css';
 import { site } from '../data/site';
 interface Props {
   bodyClass?: string;
+  fonts?: string; // optional extra Google Fonts stylesheet URL
 }
-const { bodyClass } = Astro.props;
+const { bodyClass, fonts } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,6 +15,7 @@ const { bodyClass } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
+    {fonts && <link rel="stylesheet" href={fonts} />}
   </head>
   <body class={bodyClass}>
     <slot />

@@ -4,7 +4,7 @@
 import { site, nav, stats } from '../data/site';
 import Links from './Links.astro';
 interface Props {
-  variant?: 'avatar' | 'photo' | 'stats';
+  variant?: 'avatar' | 'photo' | 'stats' | 'minimal';
 }
 const { variant = 'avatar' } = Astro.props;
 ---
@@ -13,6 +13,11 @@ const { variant = 'avatar' } = Astro.props;
     <div class="cover">
       <img src={site.headshot.src} alt={site.headshot.alt} />
       <h1>Rachel <i>Jiang</i></h1>
+    </div>
+  ) : variant === 'minimal' ? (
+    <div class="mark">
+      <span class="sun" aria-hidden="true"></span>
+      <h1>Rachel Jiang</h1>
     </div>
   ) : (
     <>

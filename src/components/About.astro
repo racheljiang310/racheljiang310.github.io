@@ -3,12 +3,14 @@ import { site } from '../data/site';
 import Button from './Button.astro';
 interface Props {
   seek?: boolean; // show the "Looking for new grad roles" box
+  photo?: boolean; // show the headshot above the text
 }
-const { seek = true } = Astro.props;
+const { seek = true, photo = false } = Astro.props;
 ---
 <section class="band" id="about">
   <div class="wrap about">
     <div>
+      {photo && <img class="about-photo" src={site.headshot.src} alt={site.headshot.alt} />}
       <h2>About me</h2>
       <p>
         I’m a software engineer who likes working right at the boundary between code and hardware. I’m finishing an M.S. in
