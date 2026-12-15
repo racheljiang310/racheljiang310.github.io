@@ -23,6 +23,8 @@ src/
     projects/*.md           one file per project card (Projects section)
     experience/*.md         one file per job           (Experience timeline)
     research/*.md           one file per paper         (Research section)
+    writeups/*.md           optional long write-up per project, shown at /projects/<name>/
+  pages/projects/[slug].astro  the layout of a project's own page
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
   data/photos.ts            the Photography gallery list
@@ -64,6 +66,27 @@ renders a `<ProjectCard>` for each.
 If you misspell a field or leave out a required one, `npm run build` fails with a message
 naming the file and field, so mistakes don't reach the live site.
 
+## Give a project its own page
+
+Any project card can open a page with a longer write-up and photos. A card with a write-up
+becomes clickable (with a "Read the full write-up →" cue); cards without one stay as they are.
+
+1. Copy `src/content/writeups/_TEMPLATE.md` to `src/content/writeups/<name>.md`, where `<name>` is
+   the project's file name in `src/content/projects/` (e.g. `orcaduino.md` for `projects/orcaduino.md`).
+   The build fails with a clear message if the names don't match.
+2. Write the body in Markdown: paragraphs, `## Headings`, lists, links, code blocks.
+   The page header (title, context, links, tech, cover photo) comes from the project file, so
+   there's nothing to repeat. Optional frontmatter: `subtitle` (a line under the title) and
+   `draft: true` (hides the page and un-links the card).
+3. Photos: put them in a folder named after the project next to the write-up, e.g.
+   `src/content/writeups/orcaduino/board.jpg`, and add them with
+   `![What the photo shows](./orcaduino/board.jpg)`. They're resized and compressed at build time.
+   An `*italic line*` directly under a photo (no blank line between) becomes its caption.
+4. `npm run dev`, open http://localhost:4321/projects/orcaduino/ to check it.
+
+Page styles are the `.writeup` and `.prose` rules at the end of `src/styles/global.css`, and they use
+the theme colors and fonts like everything else.
+
 Jobs (`src/content/experience/`) and papers (`src/content/research/`) work the same way. Their fields
 are listed in `src/content.config.ts`.
 
@@ -72,6 +95,7 @@ are listed in `src/content.config.ts`.
 | To change...                       | Edit                                     |
 | ---------------------------------- | ---------------------------------------- |
 | a project, job or paper            | its file in `src/content/`               |
+| a project's long write-up page     | `src/content/writeups/<name>.md`         |
 | links, resume, stats, skills       | `src/data/site.ts`                       |
 | the About me text                  | `src/components/About.astro`             |
 | sidebar intro line and links       | `tagline` and `nav` in `src/data/site.ts` |
