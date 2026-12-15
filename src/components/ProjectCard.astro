@@ -3,17 +3,20 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 interface Props {
   project: CollectionEntry<'projects'>;
+  /** The project's own page. When set, the whole card is clickable. */
+  href?: string;
 }
-const { project } = Astro.props;
+const { project, href } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 ---
-<article class="proj" data-category={d.category}>
+<article class:list={['proj', { 'has-page': href }]} data-category={d.category}>
   {d.image && <img src={d.image.src} alt={d.image.alt} loading="lazy" />}
   <div class="top"><span class="tag">{d.category}</span><span>{d.context}</span></div>
-  <h3>{d.title}</h3>
+  <h3>{href ? <a class="card-link" href={href}>{d.title}</a> : d.title}</h3>
   {d.ascii && <pre aria-hidden="true">{d.ascii.trimEnd()}</pre>}
   <Content />
+  {href && <span class="more" aria-hidden="true">Read the full write-up →</span>}
   {d.links.length > 0 && <div class="plinks">{d.links.map((l) => <a class="plink" href={l.url}>{l.label}</a>)}</div>}
   <div class="stack-l">{d.tech.map((t) => <span>{t}</span>)}</div>
 </article>

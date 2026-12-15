@@ -28,6 +28,23 @@ const projects = defineCollection({
   }),
 });
 
+/**
+ * Write-ups: the long version of a project, shown on its own page at /projects/<file name>.
+ * The file name must match the project's file name in src/content/projects/
+ * (e.g. writeups/orcaduino.md goes with projects/orcaduino.md). The card, title, links and tech
+ * come from the project file; this file only holds the Markdown body (text, images, headings).
+ * Files starting with "_" (like _TEMPLATE.md) are ignored.
+ */
+const writeups = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*.md'], base: './src/content/writeups' }),
+  schema: z.object({
+    /** Optional line under the title, e.g. "How we got sub-2 µm alignment for $3,000". */
+    subtitle: z.string().optional(),
+    /** Set true to hide the page (the card stops linking to it) without deleting it. */
+    draft: z.boolean().default(false),
+  }),
+});
+
 /** Jobs in the "Experience" timeline. */
 const experience = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
@@ -67,4 +84,4 @@ const research = defineCollection({
   }),
 });
 
-export const collections = { projects, experience, research };
+export const collections = { projects, writeups, experience, research };

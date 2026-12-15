@@ -641,3 +641,154 @@ footer .links strong {
 .empty {
   max-width: 760px;
 }
+
+/* ---- Clickable project cards (cards with a write-up) ---- */
+nav b a {
+  text-decoration: none;
+}
+.proj.has-page {
+  position: relative;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.proj.has-page:hover,
+.proj.has-page:focus-within {
+  border-color: var(--acc);
+  box-shadow: 0 10px 30px -18px var(--shadow);
+}
+.card-link {
+  text-decoration: none;
+}
+/* Stretch the title link over the whole card; the card's own links sit above it. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.proj.has-page:has(.card-link:focus-visible) {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.proj.has-page .plinks a {
+  position: relative;
+  z-index: 1;
+}
+.proj .more {
+  color: var(--acc);
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* ---- Project page (/projects/<slug>/) ---- */
+.writeup .wrap {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.writeup .back {
+  color: var(--mute);
+  text-decoration: none;
+  font-size: 16px;
+}
+.writeup .back:hover {
+  color: var(--ink);
+}
+.writeup header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.writeup .top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.writeup .tag {
+  font-style: italic;
+  color: var(--acc);
+}
+.writeup h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.writeup .lede {
+  margin: 0;
+}
+.writeup .stack-l {
+  margin-top: 0;
+  padding-top: 0;
+}
+.writeup .cover {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.prose {
+  font-size: 18px;
+  line-height: 1.7;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1em;
+  max-width: none;
+}
+.prose h2 {
+  font-size: clamp(26px, 3.4vw, 34px);
+  margin: 1.4em 0 0.5em;
+}
+.prose h3 {
+  font-size: 22px;
+  margin: 1.3em 0 0.4em;
+}
+.prose a {
+  color: var(--acc);
+}
+.prose img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.4em 0;
+}
+/* An *italic line* right under an image, in the same paragraph, is its caption. */
+.prose p:has(> img) em {
+  display: block;
+  color: var(--mute);
+  font-size: 15px;
+  text-align: center;
+}
+.prose blockquote {
+  margin: 1.2em 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--acc);
+  color: var(--mute);
+  font-style: italic;
+}
+.prose code {
+  font: 0.88em var(--font-mono);
+  background: var(--soft);
+  padding: 1px 5px;
+}
+.prose pre {
+  background: var(--soft);
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}

@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Section from './Section.astro';
 import ProjectCard from './ProjectCard.astro';
+import { getProjects, getWriteups, projectUrl } from '../lib/projects';
 
-const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = await getProjects();
+// Projects with a write-up in src/content/writeups/ get a clickable card that opens their page.
+const withPage = new Set((await getWriteups()).map(({ project }) => project.id));
 // One filter chip per category, in the order categories first appear.
 const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
 ---
@@ -13,7 +13,9 @@ const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
   <div class="chips" role="group" aria-label="Filter projects">
     {categories.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
   </div>
-  <div class="grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+  <div class="grid">
+    {projects.map((project) => <ProjectCard project={project} href={withPage.has(project.id) ? projectUrl(project.id) : undefined} />)}
+  </div>
 </Section>
 
 <script>
