@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 const link = z.object({ label: z.string(), url: z.string().url() });
 const image = z.object({ src: z.string(), alt: z.string() });
 
-/** Projects: shown as cards in "Projects" (filterable by category) or "Just for fun". */
+/** Projects: shown as cards in "Projects", filterable by category. */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -16,14 +16,12 @@ const projects = defineCollection({
     category: z.string(),
     /** e.g. "CMU Storage Systems · Fall 2025" */
     context: z.string(),
-    /** Which section the card appears in. */
-    section: z.enum(['projects', 'fun']).default('projects'),
     /** Lower numbers show first. */
     order: z.number().default(100),
     tech: z.array(z.string()).default([]),
     links: z.array(link).default([]),
     image: image.optional(),
-    /** Optional monospace art, used by the ORCAduino card. */
+    /** Optional monospace art shown on the card, used by the ORCAduino card. */
     ascii: z.string().optional(),
     /** Set true to hide a project without deleting it. */
     draft: z.boolean().default(false),

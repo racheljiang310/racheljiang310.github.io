@@ -1,0 +1,49 @@
+/*
+ * THEME: the only file you need to edit to change colors and fonts.
+ *
+ * 1. Fonts: change the Google Fonts URL and the two font names below.
+ * 2. Palette: swap the five --palette-* colors (e.g. paste from coolors.co).
+ * 3. Roles (optional): fine-tune which palette color each part of the page uses.
+ *    light-dark(A, B) means A in light mode, B in dark mode.
+ *    color-mix(...) blends two colors, so tints follow the palette automatically.
+ */
+
+/* ---- 1. Fonts ------------------------------------------------------------ */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap");
+
+:root {
+  --font-display: "Fraunces", Georgia, serif; /* headings, big numbers */
+  --font-body: "Newsreader", Georgia, serif; /* paragraphs */
+  --font-mono: ui-monospace, Menlo, monospace; /* code-style text */
+  --font-ui: system-ui, sans-serif; /* small tech tags */
+
+  /* ---- 2. Palette (https://coolors.co/1c0f13-6e7e85-b7cece-bbbac6-e2e2e2) ---- */
+  --palette-1: #1c0f13; /* darkest: text, dark bands, dark-mode background */
+  --palette-2: #6e7e85; /* accent: links, tags, highlights */
+  --palette-3: #b7cece; /* highlight: research band, numbers on dark */
+  --palette-4: #bbbac6; /* soft: secondary text on dark, bars */
+  --palette-5: #e2e2e2; /* lightest: hero background, text on dark */
+
+  /* ---- 3. Roles ---------------------------------------------------------- */
+  /* Main page (switches with light/dark mode) */
+  --bg: light-dark(color-mix(in srgb, var(--palette-5) 40%, white), var(--palette-1));
+  --ink: light-dark(var(--palette-1), var(--palette-5));
+  --mute: light-dark(color-mix(in srgb, var(--palette-2) 80%, var(--palette-1)), var(--palette-4));
+  --acc: light-dark(var(--palette-2), var(--palette-3));
+  --line: light-dark(color-mix(in srgb, var(--palette-4) 55%, white), color-mix(in srgb, var(--palette-1) 80%, var(--palette-4)));
+  --soft: light-dark(var(--palette-5), color-mix(in srgb, var(--palette-1) 92%, white));
+  --card: light-dark(white, color-mix(in srgb, var(--palette-1) 92%, var(--palette-4)));
+  --band: light-dark(var(--palette-3), color-mix(in srgb, var(--palette-1) 85%, var(--palette-4)));
+
+  /* Dark bands (stats strip, footer): dark in both modes */
+  --dark-bg: var(--palette-1);
+  --dark-ink: var(--palette-5);
+  --dark-mute: var(--palette-4);
+  --dark-acc: var(--palette-3);
+  --dark-line: color-mix(in srgb, var(--palette-1) 75%, var(--palette-4));
+
+  /* Hero wafer illustration */
+  --wafer-light: var(--palette-3);
+  --wafer-dark: var(--palette-2);
+  --shadow: color-mix(in srgb, var(--palette-1) 22%, transparent);
+}

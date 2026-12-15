@@ -22,7 +22,7 @@ export const nav = [
   { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
-  { id: 'fun', label: 'For fun' },
+  { id: 'photography', label: 'Photography' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];

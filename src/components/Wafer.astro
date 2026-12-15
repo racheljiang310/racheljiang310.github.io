@@ -14,10 +14,10 @@ for (let x = 30; x < 570; x += size) {
   <defs>
     <clipPath id="wc"><circle cx="300" cy="300" r="270" /></clipPath>
     <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#b7cece" /><stop offset="1" stop-color="#6e7e85" />
+      <stop offset="0" style="stop-color:var(--wafer-light)" /><stop offset="1" style="stop-color:var(--wafer-dark)" />
     </linearGradient>
   </defs>
-  <circle cx="318" cy="318" r="270" fill="#1c0f13" opacity=".10" />
+  <circle cx="318" cy="318" r="270" style="fill:var(--palette-1)" opacity=".10" />
   <circle cx="300" cy="300" r="270" fill="url(#wg)" />
   <g clip-path="url(#wc)">
     {dies.map((d) => (
