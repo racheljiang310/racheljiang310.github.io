@@ -16,7 +16,7 @@ const { Content } = await render(project);
   <h3>{href ? <a class="card-link" href={href}>{d.title}</a> : d.title}</h3>
   {d.ascii && <pre aria-hidden="true">{d.ascii.trimEnd()}</pre>}
   <Content />
-  {href && <span class="more" aria-hidden="true">Read the full write-up →</span>}
+  {href && <span class="more" aria-hidden="true">View project →</span>}
   {d.links.length > 0 && <div class="plinks">{d.links.map((l) => <a class="plink" href={l.url}>{l.label}</a>)}</div>}
   <div class="stack-l">{d.tech.map((t) => <span>{t}</span>)}</div>
 </article>

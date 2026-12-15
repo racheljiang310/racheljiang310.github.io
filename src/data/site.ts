@@ -11,7 +11,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/rachel-r-jiang/',
   resume: '/Rachel_Jiang_Resume.pdf',
   headshot: {
-    src: '/img/headshot.jpg',
+    src: '/img/headshot-portrait.jpg',
     alt: 'Rachel Jiang holding a camera at an overlook above the Pittsburgh skyline at dusk',
   },
   facts: ['M.S. ECE, Carnegie Mellon, 2027', 'B.S. CS, UC Santa Barbara', 'Pittsburgh, PA'],

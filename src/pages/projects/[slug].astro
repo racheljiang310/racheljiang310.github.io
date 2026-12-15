@@ -1,15 +1,16 @@
 ---
-// One page per write-up in src/content/writeups/, at /projects/<file name>/.
-// The header (title, context, links, tech, photo) comes from the matching project file;
-// the body is the write-up's Markdown.
+// One page per project, at /projects/<file name>/.
+// The header (title, context, links, tech, photo) comes from src/content/projects/<name>.md.
+// The body is the write-up in src/content/writeups/<name>.md if there is one,
+// otherwise the project's own summary bullets.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import Contact from '../../components/Contact.astro';
-import { getWriteups } from '../../lib/projects';
+import { getProjectPages } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  return (await getWriteups()).map(({ project, writeup }) => ({
+  return (await getProjectPages()).map(({ project, writeup }) => ({
     params: { slug: project.id },
     props: { project, writeup },
   }));
@@ -17,9 +18,10 @@ export async function getStaticPaths() {
 
 const { project, writeup } = Astro.props;
 const d = project.data;
-const { Content } = await render(writeup);
+const subtitle = writeup?.data.subtitle;
+const { Content } = await render(writeup ?? project);
 ---
-<Base title={d.title} description={writeup.data.subtitle}>
+<Base title={d.title} description={subtitle}>
   <Sidebar />
   <main>
   <section class="band writeup">
@@ -28,12 +30,13 @@ const { Content } = await render(writeup);
       <header>
         <div class="top"><span class="tag">{d.category}</span><span>{d.context}</span></div>
         <h1>{d.title}</h1>
-        {writeup.data.subtitle && <p class="lede">{writeup.data.subtitle}</p>}
+        {subtitle && <p class="lede">{subtitle}</p>}
         {d.links.length > 0 && <div class="plinks">{d.links.map((l) => <a class="plink" href={l.url}>{l.label}</a>)}</div>}
         {d.tech.length > 0 && <div class="stack-l">{d.tech.map((t) => <span>{t}</span>)}</div>}
       </header>
       {d.image && <img class="cover" src={d.image.src} alt={d.image.alt} />}
       <div class="prose"><Content /></div>
+      {!writeup && <p class="pending">A longer write-up is coming soon.</p>}
       <a class="back" href="/#projects">← All projects</a>
     </article>
   </section>

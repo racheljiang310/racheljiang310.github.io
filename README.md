@@ -23,7 +23,7 @@ src/
     projects/*.md           one file per project card (Projects section)
     experience/*.md         one file per job           (Experience timeline)
     research/*.md           one file per paper         (Research section)
-    writeups/*.md           optional long write-up per project, shown at /projects/<name>/
+    writeups/*.md           optional long write-up shown on /projects/<name>/
   pages/projects/[slug].astro  the layout of a project's own page
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
@@ -68,8 +68,9 @@ naming the file and field, so mistakes don't reach the live site.
 
 ## Give a project its own page
 
-Any project card can open a page with a longer write-up and photos. A card with a write-up
-becomes clickable (with a "Read the full write-up →" cue); cards without one stay as they are.
+Every project card is clickable and opens its own page at `/projects/<name>/`. Without a write-up,
+the page shows the card's summary and a "write-up coming soon" note; add a write-up to replace that
+with a longer description and photos.
 
 1. Copy `src/content/writeups/_TEMPLATE.md` to `src/content/writeups/<name>.md`, where `<name>` is
    the project's file name in `src/content/projects/` (e.g. `orcaduino.md` for `projects/orcaduino.md`).

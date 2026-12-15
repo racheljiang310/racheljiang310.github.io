@@ -315,10 +315,10 @@ main {
   gap: 32px;
 }
 .about-photo {
-  width: min(100%, 540px);
-  aspect-ratio: 3/2;
+  width: min(100%, 320px);
+  aspect-ratio: 4/5;
   object-fit: cover;
-  object-position: 50% 35%;
+  object-position: 50% 30%;
   display: block;
   border-radius: var(--radius-sm);
   margin-bottom: 36px;
@@ -893,4 +893,18 @@ main {
   border: 0;
   border-top: 1px solid var(--line);
   margin: 2em 0;
+}
+.writeup .pending {
+  color: var(--mute);
+  font-size: 15px;
+}
+/* Clickable cards lift slightly on hover */
+.proj.has-page img {
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.4s var(--ease);
+}
+.proj.has-page:hover img {
+  transform: scale(1.01);
+  opacity: 0.92;
 }
