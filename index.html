@@ -97,8 +97,8 @@ nav .scroll a:hover{color:var(--ink)}
 .proj .tag{font-style:italic;color:var(--acc)}
 .proj ul{margin:0;padding-left:18px;font-size:16px}
 .proj li{margin-bottom:4px}
-.plink{color:var(--ink);margin-top:auto}
-.plink+.stack-l{margin-top:0}
+.plinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto}.plink{color:var(--ink)}
+.plinks+.stack-l{margin-top:0}
 .stack-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .stack-l span{font-size:13px;padding:3px 10px;background:var(--soft);border-radius:999px;font-family:system-ui,sans-serif}
 
@@ -290,6 +290,8 @@ const jobs=[
 document.getElementById('jobs').innerHTML=jobs.map(([c,t,w,b])=>`<div class="job"><div><div class="co">${c}</div><div class="when">${w}</div></div><div><h3>${t}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
 const projs=[
+ ["Hacker Fab lithography stepper","Research","CMU Hacker Fab · 2025 to present",["Closed-loop multi-layer tiling: an RF-DETR model, trained on latent, developed and digital images with CLAHE preprocessing, finds alignment marks, and an error-correction loop fixes offset and rotation between tiles.","For later layers, the chip is imaged and stitched, then Coherent Point Drift registers the digital pattern to the marks already on the chip.","Helped assemble Hacker Fab's build of the open-source MicroManipulatorStepper, a three-axis micromanipulator driven by NEMA 17 steppers with magnetic encoders and a Raspberry Pi Pico 2."],["Python","RF-DETR","OpenCV","Raspberry Pi Pico"],[["Multi-layer tiling docs","https://docs.hackerfab.org/home/fab-toolkit/lithography-stepper/multi-layer-tiling"],["Micromanipulator build","https://docs.hackerfab.org/home/fab-toolkit/nanopositioner/micromanipulator"],["Paper","https://arxiv.org/abs/2510.15082"]],["img/stepper.jpg","The Hacker Fab stepper on a lab bench, with a DLP projector and camera on a motorized stage"]],
+ ["NeuTNN-RFIC","Research","CMU NeuroAI Lab · 2026 to present",["Temporal neural network that classifies RF interference from 802.15.4 correlator outputs, learning online with STDP and no backprop.","Two-rail spike encoding and a synthetic SigMF interference dataset; 90.6% accuracy on four classes with 10 kB of weights and zero multiplications."],["Python","Jupyter","SNN/TNN"],[["Code on GitHub","https://github.com/racheljiang310/neutnn-rf"]]],
  ["CloudFS & MyFTL","Systems","CMU Storage Systems · Fall 2025",["C++ FUSE file system tiering data between local SSD and Amazon S3, with write-back caching, Rabin-fingerprint deduplication and crash recovery.","Log-structured NAND flash translation layer with garbage collection and wear leveling under tight memory limits, tuned for write amplification, endurance and throughput."],["C++","FUSE","AWS S3"]],
  ["Out-of-order CPU","Hardware","CMU Computer Architecture · Fall 2025",["Superscalar out-of-order core in SystemVerilog with reorder buffer, issue queue and register renaming.","TAGE, perceptron, GShare and hybrid branch predictors plus MESI/MSI coherence models in C/C++; evaluated with gem5 and McPAT and profiled Snapdragon memory bottlenecks."],["SystemVerilog","C/C++","gem5"]],
  ["6T SRAM in 45nm","Hardware","CMU Digital Integrated Circuits · Fall 2026",["4-Kbit (256 × 16-bit) single-port SRAM with transistor-level schematics and layout for the array, decoders, I/O and control.","Targeted under 24 FO4 access and cycle time, under 2 mW, and over 50% cell area efficiency; DRC/LVS and post-layout simulation across PVT corners."],["Cadence Virtuoso","45nm GPDK"],"",["img/sram.jpg","Full SRAM layout in Cadence Virtuoso: two bit-cell arrays flanking the central decoder, with sense amplifiers and I/O along the bottom edge"]],
@@ -302,7 +304,7 @@ let cur="All";
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 function draw(){
  chips.innerHTML=tags.map(t=>`<button type="button" id="f-${t}" aria-pressed="${t===cur}">${t}</button>`).join('');
- grid.innerHTML=projs.filter(p=>cur==="All"||p[1]===cur).map(([n,t,w,b,s,l,im])=>`<article class="proj">${im?`<img src="${im[0]}" alt="${im[1]}">`:''}<div class="top"><span class="tag">${t}</span><span>${w}</span></div><h3>${n}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${l?`<a class="plink" href="${l}">View code on GitHub</a>`:''}<div class="stack-l">${s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+ grid.innerHTML=projs.filter(p=>cur==="All"||p[1]===cur).map(([n,t,w,b,s,l,im])=>`<article class="proj">${im?`<img src="${im[0]}" alt="${im[1]}">`:''}<div class="top"><span class="tag">${t}</span><span>${w}</span></div><h3>${n}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${l?`<div class="plinks">${(typeof l==='string'?[['View code on GitHub',l]]:l).map(([t,u])=>`<a class="plink" href="${u}">${t}</a>`).join('')}</div>`:''}<div class="stack-l">${s.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;draw();document.getElementById('f-'+cur).focus()});
 draw();
