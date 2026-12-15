@@ -24,6 +24,9 @@
   };
   btn.addEventListener('click', () => {
     const next = mode() === 'dark' ? 'light' : 'dark';
+    // Fade colors for a moment instead of snapping between modes.
+    root.classList.add('theming');
+    setTimeout(() => root.classList.remove('theming'), 500);
     root.dataset.theme = next;
     try {
       localStorage.setItem('theme', next);
