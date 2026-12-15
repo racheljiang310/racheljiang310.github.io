@@ -1,0 +1,70 @@
+/* Variation A3: photo-topped sidebar; experience as a dotted timeline; projects as wide rows. */
+.side-photo {
+  padding: 0 0 32px;
+}
+.side-photo .cover {
+  position: relative;
+}
+.side-photo .cover img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+  display: block;
+}
+.side-photo .cover h1 {
+  position: absolute;
+  left: 28px;
+  bottom: 16px;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+.side-photo .side-body {
+  padding: 8px 28px 0;
+}
+/* Timeline */
+.l-photo .tl {
+  border-top: 0;
+}
+.l-photo .job {
+  position: relative;
+  border-bottom: 0;
+  border-left: 2px solid var(--band);
+  padding: 4px 0 28px 28px;
+  margin-left: 6px;
+}
+.l-photo .job::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--acc);
+  border: 3px solid var(--bg);
+}
+/* Projects as rows: picture on the left, text on the right */
+.l-photo .grid {
+  grid-template-columns: 1fr;
+}
+.l-photo .proj:has(img) {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 8px;
+  align-content: start;
+}
+.l-photo .proj:has(img) > * {
+  grid-column: 2;
+}
+.l-photo .proj:has(img) > img {
+  grid-column: 1;
+  grid-row: 1 / span 8;
+  align-self: start;
+}
+@media (max-width: 700px) {
+  .l-photo .proj:has(img) {
+    display: flex;
+  }
+}

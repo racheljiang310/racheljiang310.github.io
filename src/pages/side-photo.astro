@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Research from '../components/Research.astro';
+import Projects from '../components/Projects.astro';
+import Photography from '../components/Photography.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import Stats from '../components/Stats.astro';
+import Sidebar from '../components/Sidebar.astro';
+import '../styles/layouts/sidebar.css';
+import '../styles/layouts/sidebar-photo.css';
+---
+<Base bodyClass="l-side l-photo">
+  <Sidebar variant="photo" />
+  <main>
+    <About />
+    <Stats />
+    <Experience />
+    <Research />
+    <Projects />
+    <Photography />
+    <Education />
+    <Contact />
+  </main>
+</Base>

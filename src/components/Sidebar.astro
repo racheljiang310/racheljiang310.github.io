@@ -1,13 +1,39 @@
 ---
-// Layout A: a fixed profile column on the left with photo, intro, navigation and links.
-import { site, nav } from '../data/site';
+// Sidebar layouts: a fixed profile column with photo, intro, navigation and links.
+// variant: "avatar" (round photo), "photo" (full-width photo on top), "stats" (round photo + key numbers)
+import { site, nav, stats } from '../data/site';
 import Links from './Links.astro';
+interface Props {
+  variant?: 'avatar' | 'photo' | 'stats';
+}
+const { variant = 'avatar' } = Astro.props;
 ---
-<aside class="side">
-  <img class="avatar" src={site.headshot.src} alt={site.headshot.alt} />
-  <h1>Rachel <i>Jiang</i></h1>
-  <p class="role">Software engineer in hardware–software integration and semiconductor systems.</p>
-  <div class="facts">{site.facts.map((f) => <span>{f}</span>)}</div>
-  <nav class="side-nav">{nav.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}</nav>
-  <Links />
+<aside class:list={['side', `side-${variant}`]}>
+  {variant === 'photo' ? (
+    <div class="cover">
+      <img src={site.headshot.src} alt={site.headshot.alt} />
+      <h1>Rachel <i>Jiang</i></h1>
+    </div>
+  ) : (
+    <>
+      <img class="avatar" src={site.headshot.src} alt={site.headshot.alt} />
+      <h1>Rachel <i>Jiang</i></h1>
+    </>
+  )}
+  <div class="side-body">
+    <p class="role">Software engineer in hardware–software integration and semiconductor systems.</p>
+    <div class="facts">{site.facts.map((f) => <span>{f}</span>)}</div>
+    {variant === 'stats' && (
+      <dl class="side-nums">
+        {stats.slice(0, 3).map((s) => (
+          <>
+            <dt>{s.value}</dt>
+            <dd>{s.label}</dd>
+          </>
+        ))}
+      </dl>
+    )}
+    <nav class="side-nav">{nav.map((n) => <a href={`#${n.id}`} data-tab={n.id}>{n.label}</a>)}</nav>
+    <Links />
+  </div>
 </aside>
