@@ -1,46 +1,47 @@
 /*
- * THEME: the only file you need to edit to change colors and fonts.
+ * THEME: the one file to edit for colors and fonts.
  *
- * 1. Fonts: change the Google Fonts URL and the two font names below.
- * 2. Palette: swap the five --palette-* colors (e.g. paste from coolors.co).
- * 3. Roles (optional): fine-tune which palette color each part of the page uses.
- *    light-dark(A, B) means A in light mode, B in dark mode.
- *    color-mix(...) blends two colors, so tints follow the palette automatically.
+ * Every color is written light-dark(LIGHT, DARK): the first value is used in light mode,
+ * the second in dark mode. The site follows the visitor's system setting, and the
+ * sun/moon button in the sidebar lets them override it.
  */
 
-/* ---- 1. Fonts ------------------------------------------------------------ */
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap");
+/* ---- Fonts --------------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
-  --font-display: "Playfair Display", Georgia, serif; /* headings, big numbers */
-  --font-body: "Source Serif 4", Georgia, serif; /* paragraphs */
-  --font-mono: ui-monospace, Menlo, monospace; /* code-style text */
-  --font-ui: system-ui, sans-serif; /* small tech tags */
+  color-scheme: light dark;
 
-  /* ---- 2. Palette (https://coolors.co/1c0f13-6e7e85-b7cece-bbbac6-e2e2e2) ---- */
-  --palette-1: #151a2e; /* darkest: text, dark bands, dark-mode background */
-  --palette-2: #5b6690; /* accent: links, tags, highlights */
-  --palette-3: #d1aeab; /* highlight: research band, numbers on dark */
-  --palette-4: #e5d6d1; /* soft: secondary text on dark, bars */
-  --palette-5: #f6f2f0; /* lightest: hero background, text on dark */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* headings */
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* text */
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --head-weight: 600;
+  --head-tracking: -0.022em; /* slightly tight headings, Apple-style */
 
-  /* ---- 3. Roles ---------------------------------------------------------- */
-  /* Main page (switches with light/dark mode) */
-  --bg: light-dark(color-mix(in srgb, var(--palette-5) 40%, white), var(--palette-1));
-  --ink: light-dark(var(--palette-1), var(--palette-5));
-  --mute: light-dark(color-mix(in srgb, var(--palette-2) 80%, var(--palette-1)), var(--palette-4));
-  --acc: light-dark(var(--palette-2), var(--palette-3));
-  --line: light-dark(color-mix(in srgb, var(--palette-4) 55%, white), color-mix(in srgb, var(--palette-1) 80%, var(--palette-4)));
-  --soft: light-dark(var(--palette-5), color-mix(in srgb, var(--palette-1) 92%, white));
-  --card: light-dark(white, color-mix(in srgb, var(--palette-1) 92%, var(--palette-4)));
-  --band: light-dark(var(--palette-3), color-mix(in srgb, var(--palette-1) 85%, var(--palette-4)));
+  /* ---- Accent palette (Midnight & Rose) ---------------------------------- */
+  --midnight: #151a2e;
+  --indigo: #5b6690;
+  --rose: #d1aeab;
 
-  /* Dark bands (stats strip, footer): dark in both modes */
-  --dark-bg: var(--palette-1);
-  --dark-ink: var(--palette-5);
-  --dark-mute: var(--palette-4);
-  --dark-acc: var(--palette-3);
-  --dark-line: color-mix(in srgb, var(--palette-1) 75%, var(--palette-4));
+  /* ---- Roles --------------------------------------------------------------- */
+  --bg: light-dark(#f5f5f7, #000000); /* page background */
+  --card: light-dark(#ffffff, #1c1c1e); /* panels */
+  --side: light-dark(rgb(255 255 255 / 0.72), rgb(28 28 30 / 0.72)); /* frosted sidebar */
+  --ink: light-dark(#1d1d1f, #f5f5f7); /* main text */
+  --mute: light-dark(#6e6e73, #a1a1a6); /* secondary text */
+  --line: light-dark(#e3e3e8, #38383a); /* hairlines */
+  --soft: light-dark(#ececf0, #2c2c2e); /* chips, tags */
+  --acc: light-dark(var(--indigo), var(--rose)); /* small labels and links */
+  --seal: var(--rose); /* the sun dot, bars, accent line */
+  --btn-bg: light-dark(var(--midnight), #f5f5f7); /* filled buttons */
+  --btn-ink: light-dark(#ffffff, #000000);
 
-  --shadow: color-mix(in srgb, var(--palette-1) 22%, transparent);
+  --radius: 22px; /* panel corners */
+  --radius-sm: 14px; /* image corners */
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

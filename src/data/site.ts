@@ -3,6 +3,7 @@
 export const site = {
   name: 'Rachel Jiang',
   title: 'Rachel Jiang portfolio',
+  tagline: 'Software engineer in hardware–software integration and semiconductor systems.',
   description:
     'Rachel Jiang is a software engineer in hardware–software integration and semiconductor systems: flight test software, lithography tools, SRAM design and neuromorphic research.',
   email: 'rachelji@andrew.cmu.edu',
@@ -27,7 +28,7 @@ export const nav = [
   { id: 'contact', label: 'Contact' },
 ];
 
-/** The dark band of big numbers under the hero. */
+/** Key numbers shown in the About section. */
 export const stats = [
   { value: '5', label: 'aerospace internships at SpaceX, Blue Origin and Reliable Robotics' },
   { value: '400+', label: 'Falcon and Starship missions supported by flight-reliability software I built' },

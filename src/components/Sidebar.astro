@@ -1,44 +1,38 @@
 ---
-// Sidebar layouts: a fixed profile column with photo, intro, navigation and links.
-// variant: "avatar" (round photo), "photo" (full-width photo on top), "stats" (round photo + key numbers)
-import { site, nav, stats } from '../data/site';
+// The frosted sidebar: name, one-line intro, section links, profile links and the light/dark toggle.
+import { site, nav } from '../data/site';
 import Links from './Links.astro';
-interface Props {
-  variant?: 'avatar' | 'photo' | 'stats' | 'minimal';
-}
-const { variant = 'avatar' } = Astro.props;
+import ThemeToggle from './ThemeToggle.astro';
 ---
-<aside class:list={['side', `side-${variant}`]}>
-  {variant === 'photo' ? (
-    <div class="cover">
-      <img src={site.headshot.src} alt={site.headshot.alt} />
-      <h1>Rachel <i>Jiang</i></h1>
-    </div>
-  ) : variant === 'minimal' ? (
-    <div class="mark">
-      <span class="sun" aria-hidden="true"></span>
-      <h1>Rachel Jiang</h1>
-    </div>
-  ) : (
-    <>
-      <img class="avatar" src={site.headshot.src} alt={site.headshot.alt} />
-      <h1>Rachel <i>Jiang</i></h1>
-    </>
-  )}
+<aside class="side">
+  <div class="mark">
+    <span class="sun" aria-hidden="true"></span>
+    <h1>{site.name}</h1>
+  </div>
   <div class="side-body">
-    <p class="role">Software engineer in hardware–software integration and semiconductor systems.</p>
-    <div class="facts">{site.facts.map((f) => <span>{f}</span>)}</div>
-    {variant === 'stats' && (
-      <dl class="side-nums">
-        {stats.slice(0, 3).map((s) => (
-          <>
-            <dt>{s.value}</dt>
-            <dd>{s.label}</dd>
-          </>
-        ))}
-      </dl>
-    )}
-    <nav class="side-nav">{nav.map((n) => <a href={`#${n.id}`} data-tab={n.id}>{n.label}</a>)}</nav>
-    <Links />
+    <p class="role">{site.tagline}</p>
+    <nav class="side-nav" aria-label="Sections">{nav.map((n) => <a href={`#${n.id}`} data-tab={n.id}>{n.label}</a>)}</nav>
+    <div class="side-foot">
+      <Links />
+      <ThemeToggle />
+    </div>
   </div>
 </aside>
+
+<script>
+  // Highlight the nav link for the section currently on screen.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')].map((a) => [a.dataset.tab, a]));
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a, id) => a.setAttribute('aria-current', String(id === e.target.id)));
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+  links.forEach((_, id) => {
+    const el = id && document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+</script>

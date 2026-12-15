@@ -18,7 +18,7 @@ npm run build     # production build into dist/ (CI runs this too)
 ```
 src/
   pages/index.astro         the page: which sections appear, in what order
-  components/               reusable pieces (ProjectCard, PaperCard, JobRow, Section, Button, ...)
+  components/               reusable pieces (Sidebar, ThemeToggle, ProjectCard, PaperCard, JobRow, Section, ...)
   content/
     projects/*.md           one file per project card (Projects section)
     experience/*.md         one file per job           (Experience timeline)
@@ -26,8 +26,8 @@ src/
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
   data/photos.ts            the Photography gallery list
-  styles/theme.css          THEME: fonts, the 5-color palette, and which color each part uses
-  styles/global.css         layout and component styles (reads everything from theme.css)
+  styles/theme.css          THEME: fonts, accent colors, light/dark colors, corner radius
+  styles/global.css         layout and component styles, grouped by section
   layouts/Base.astro        <head>
 public/                     files served as-is: images (public/img), resume PDF
 ```
@@ -74,29 +74,30 @@ are listed in `src/content.config.ts`.
 | a project, job or paper            | its file in `src/content/`               |
 | links, resume, stats, skills       | `src/data/site.ts`                       |
 | the About me text                  | `src/components/About.astro`             |
-| headline text and hero buttons     | `src/components/Hero.astro`              |
+| sidebar intro line and links       | `tagline` and `nav` in `src/data/site.ts` |
 | colors or fonts                    | `src/styles/theme.css` (see below)       |
 | photos in the gallery              | `src/data/photos.ts` + files in `public/img/photos/` |
 | section order, or add a section    | `src/pages/index.astro`                  |
 | the resume                         | replace `public/Rachel_Jiang_Resume.pdf` |
 
-To add a new kind of section, make a component in `src/components/` (copy `Education.astro` or wrap
-your markup in `<Section id="..." title="...">`), import it in `src/pages/index.astro`, and add its id to
-`nav` in `src/data/site.ts`.
+To add a new kind of section, make a component in `src/components/` that wraps your markup in
+`<Section id="..." title="...">`, import it in `src/pages/index.astro`, and add its id to `nav` in
+`src/data/site.ts` so it shows in the sidebar.
 
 ## Change the theme
 
-Everything about colors and fonts lives in **`src/styles/theme.css`**:
+Colors and fonts live in **`src/styles/theme.css`**:
 
-1. **Palette.** Replace the five `--palette-1` … `--palette-5` hex codes, ordered darkest to lightest
-   (on coolors.co, the hex codes are in the URL). The whole site, including the hero wafer, light and
-   dark mode, and tints, follows these five colors.
-2. **Fonts.** Swap the Google Fonts `@import` URL at the top for one that loads your fonts, then
-   change the names in `--font-display` (headings) and `--font-body` (text).
-3. **Fine-tuning (optional).** The "Roles" block maps palette colors to page parts, such as `--bg`,
-   `--ink`, `--acc` and `--band`. `light-dark(A, B)` means A in light mode and B in dark mode.
+- **Light and dark mode.** Every color is written `light-dark(LIGHT, DARK)`. The site follows the
+  visitor's system setting, and the button at the bottom of the sidebar switches modes (the choice is
+  remembered in their browser).
+- **Accent colors.** `--midnight`, `--indigo` and `--rose` are used for small highlights: the sun dot,
+  labels, bars and filled buttons.
+- **Fonts.** Swap the Google Fonts `@import` URL, then change `--font-display` (headings) and
+  `--font-body` (text). `--head-weight` and `--head-tracking` control how bold and tight headings are.
+- **Shape.** `--radius` sets panel corners and `--radius-sm` sets image corners.
 
-Run `npm run dev` and the page updates as you save.
+Layout and component styles are in `src/styles/global.css`, grouped by section.
 
 ## Add photos
 
