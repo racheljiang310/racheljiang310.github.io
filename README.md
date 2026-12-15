@@ -20,13 +20,15 @@ src/
   pages/index.astro         the page: which sections appear, in what order
   components/               reusable pieces (ProjectCard, PaperCard, JobRow, Section, Button, ...)
   content/
-    projects/*.md           one file per project card  (Projects and Just for fun sections)
+    projects/*.md           one file per project card (Projects section)
     experience/*.md         one file per job           (Experience timeline)
     research/*.md           one file per paper         (Research section)
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
-  styles/global.css         all styles; colors are CSS variables at the top
-  layouts/Base.astro        <head>, fonts
+  data/photos.ts            the Photography gallery list
+  styles/theme.css          THEME: fonts, the 5-color palette, and which color each part uses
+  styles/global.css         layout and component styles (reads everything from theme.css)
+  layouts/Base.astro        <head>
 public/                     files served as-is: images (public/img), resume PDF
 ```
 
@@ -51,7 +53,6 @@ renders a `<ProjectCard>` for each.
    image:                        # optional
      src: /img/my-project.jpg    # put the file in public/img/
      alt: What the photo shows
-   section: projects             # or "fun" for the Just for fun section
    draft: false                  # true hides it without deleting it
    ---
    - First bullet about what you built.
@@ -74,13 +75,39 @@ are listed in `src/content.config.ts`.
 | links, resume, stats, skills       | `src/data/site.ts`                       |
 | the About me text                  | `src/components/About.astro`             |
 | headline text and hero buttons     | `src/components/Hero.astro`              |
-| colors or fonts                    | top of `src/styles/global.css`, `src/layouts/Base.astro` |
+| colors or fonts                    | `src/styles/theme.css` (see below)       |
+| photos in the gallery              | `src/data/photos.ts` + files in `public/img/photos/` |
 | section order, or add a section    | `src/pages/index.astro`                  |
 | the resume                         | replace `public/Rachel_Jiang_Resume.pdf` |
 
 To add a new kind of section, make a component in `src/components/` (copy `Education.astro` or wrap
 your markup in `<Section id="..." title="...">`), import it in `src/pages/index.astro`, and add its id to
 `nav` in `src/data/site.ts`.
+
+## Change the theme
+
+Everything about colors and fonts lives in **`src/styles/theme.css`**:
+
+1. **Palette.** Replace the five `--palette-1` … `--palette-5` hex codes, ordered darkest to lightest
+   (on coolors.co, the hex codes are in the URL). The whole site, including the hero wafer, light and
+   dark mode, and tints, follows these five colors.
+2. **Fonts.** Swap the Google Fonts `@import` URL at the top for one that loads your fonts, then
+   change the names in `--font-display` (headings) and `--font-body` (text).
+3. **Fine-tuning (optional).** The "Roles" block maps palette colors to page parts, such as `--bg`,
+   `--ink`, `--acc` and `--band`. `light-dark(A, B)` means A in light mode and B in dark mode.
+
+Run `npm run dev` and the page updates as you save.
+
+## Add photos
+
+Put JPEGs in `public/img/photos/` (about 1600px on the long side), then add a line per photo in
+`src/data/photos.ts`:
+
+```ts
+{ src: '/img/photos/pittsburgh.jpg', alt: 'Pittsburgh skyline at dusk', caption: 'Pittsburgh, 2026' },
+```
+
+The placeholder disappears as soon as the list has a photo.
 
 ## Old site
 

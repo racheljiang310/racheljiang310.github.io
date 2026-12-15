@@ -1,9 +1,8 @@
 ---
 title: ORCAduino
-category: Side project · C++ on Arduino
-context: Personal project
-section: fun
-order: 1
+category: Fun
+context: Side project · C++ on Arduino
+order: 9
 tech: [C++, Arduino, PlatformIO]
 links:
   - { label: View code on GitHub, url: "https://github.com/racheljiang310/orcaduino" }
