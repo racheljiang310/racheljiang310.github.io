@@ -24,5 +24,17 @@ export async function getWriteups() {
   });
 }
 
+/**
+ * Every visible project with its write-up, if it has one. Every project gets a page;
+ * the write-up adds the long description, otherwise the page shows the card's summary.
+ */
+export async function getProjectPages() {
+  const writeups = await getWriteups();
+  return (await getProjects()).map((project) => ({
+    project,
+    writeup: writeups.find((w) => w.project.id === project.id)?.writeup,
+  }));
+}
+
 /** URL of a project's page. */
 export const projectUrl = (id: string) => `/projects/${id}/`;
