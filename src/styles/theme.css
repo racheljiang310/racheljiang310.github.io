@@ -18,37 +18,38 @@
   --head-weight: 500; /* headings */
   --body-weight: 350; /* paragraphs: light, never bold */
   --strong-weight: 500; /* bold words inside paragraphs */
-  --head-tracking: -0.02em;
+  --head-case: uppercase; /* uppercase | none: how headings are shown */
+  --head-tracking: 0.06em; /* letter spacing for headings (wide suits all caps) */
   --text-case: none; /* none | lowercase: lowercase shows every word in lowercase */
 
-  /* ---- Palette: https://coolors.co/242331-533e2d-a27035-b88b4a-ddca7d ------ */
-  --navy: #242331;
-  --umber: #533e2d;
-  --copper: #a27035;
-  --gold: #b88b4a;
-  --sand: #ddca7d;
+  /* ---- Palette: Carbon Black, Cool Steel, Blue Slate, Powder Blue, Platinum ---- */
+  --carbon: #1c2321;
+  --steel: #7d98a1;
+  --slate: #5e6572;
+  --powder: #a9b4c2;
+  --platinum: #eef1ef;
 
   /* ---- Roles --------------------------------------------------------------- */
-  --bg: light-dark(#f4eee0, #1a1922); /* page background */
-  --card: light-dark(#fcf9f2, var(--navy)); /* panels */
-  --side: light-dark(rgb(252 249 242 / 0.78), rgb(36 35 49 / 0.78)); /* frosted sidebar */
-  --ink: light-dark(var(--navy), #f2ecda); /* main text */
-  --mute: light-dark(#6c6052, #b4aa95); /* secondary text */
-  --line: light-dark(#e6dcc6, #383648); /* hairlines */
-  --soft: light-dark(#efe6d2, #302e41); /* link tiles, hover fills */
-  --acc: light-dark(#8a5d26, var(--sand)); /* small labels and links (copper / sand) */
-  --seal: var(--gold); /* nav dot, accent line */
-  --grad-a: var(--copper); /* the sun dot and highlight bar fade from a to b */
-  --grad-b: var(--sand);
-  --btn-bg: light-dark(var(--navy), var(--sand)); /* filled buttons and the active filter */
-  --btn-ink: light-dark(#fcf9f2, var(--navy));
-  --btn-hover: light-dark(var(--umber), #e8d896);
+  --bg: light-dark(var(--platinum), #111614); /* page background */
+  --card: light-dark(#ffffff, var(--carbon)); /* panels */
+  --side: light-dark(rgb(255 255 255 / 0.72), rgb(28 35 33 / 0.72)); /* frosted sidebar */
+  --ink: light-dark(var(--carbon), var(--platinum)); /* main text */
+  --mute: light-dark(var(--slate), var(--powder)); /* secondary text */
+  --line: light-dark(#dfe4e2, #2d3633); /* hairlines */
+  --soft: light-dark(#eef1ef, #262f2c); /* link tiles, hover fills */
+  --acc: light-dark(#4d6a73, #9fb8c0); /* small labels and links (cool steel, darkened or lightened to read) */
+  --seal: var(--steel); /* nav dot, accent line */
+  --grad-a: var(--steel); /* the sun dot and highlight bar fade from a to b */
+  --grad-b: var(--powder);
+  --btn-bg: light-dark(var(--carbon), var(--platinum)); /* filled buttons and the active filter */
+  --btn-ink: light-dark(var(--platinum), var(--carbon));
+  --btn-hover: light-dark(var(--slate), var(--powder));
 
   /* Tints for tech tags, cycled in order */
-  --tint-1: light-dark(#f3e9c8, #3a3526); /* sand */
-  --tint-2: light-dark(#f0dfc8, #3d2f22); /* copper */
-  --tint-3: light-dark(#e8ded3, #352a21); /* umber */
-  --tint-4: light-dark(#e2e1ea, #2f2e40); /* navy */
+  --tint-1: light-dark(#e6edef, #26322f); /* steel */
+  --tint-2: light-dark(#eceff3, #2a2f37); /* powder */
+  --tint-3: light-dark(#e8e9ec, #2b2e34); /* slate */
+  --tint-4: light-dark(#f1f3f2, #252c2a); /* platinum */
 
   --radius: 22px; /* panel corners */
   --radius-sm: 14px; /* image corners */
