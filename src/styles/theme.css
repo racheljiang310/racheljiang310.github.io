@@ -19,35 +19,36 @@
   --body-weight: 350; /* paragraphs: light, never bold */
   --strong-weight: 500; /* bold words inside paragraphs */
   --head-tracking: -0.02em;
-  --text-case: lowercase; /* lowercase | none: set to none to show text as written */
+  --text-case: none; /* none | lowercase: lowercase shows every word in lowercase */
 
-  /* ---- Pastel palette (washi paper, sakura, wisteria, matcha, sky) -------- */
-  --washi: #f7f4ef;
-  --sumi: #3b3843; /* soft ink, not pure black */
-  --sakura: #f2c9d0;
-  --wisteria: #cfc6ec;
-  --matcha: #cfe0c3;
-  --sora: #c7dceb;
+  /* ---- Palette: https://coolors.co/242331-533e2d-a27035-b88b4a-ddca7d ------ */
+  --navy: #242331;
+  --umber: #533e2d;
+  --copper: #a27035;
+  --gold: #b88b4a;
+  --sand: #ddca7d;
 
   /* ---- Roles --------------------------------------------------------------- */
-  --bg: light-dark(var(--washi), #181923); /* page background */
-  --card: light-dark(#fdfcfa, #20212d); /* panels */
-  --side: light-dark(rgb(253 252 250 / 0.75), rgb(32 33 45 / 0.75)); /* frosted sidebar */
-  --ink: light-dark(var(--sumi), #ebe7f0); /* main text */
-  --mute: light-dark(#86818f, #a29eae); /* secondary text */
-  --line: light-dark(#ece6de, #31323f); /* hairlines */
-  --soft: light-dark(#f1ebe4, #313242); /* tags, link tiles */
-  --acc: light-dark(#7d72ad, #cdc3f2); /* small labels and links (wisteria) */
-  --seal: var(--sakura); /* the sun dot, bars, accent line */
-  --btn-bg: light-dark(#ebe4f7, #3a3552); /* filled buttons (pale wisteria) */
-  --btn-ink: light-dark(var(--sumi), #ebe7f0);
-  --btn-hover: light-dark(#e0d6f3, #463f62);
+  --bg: light-dark(#f4eee0, #1a1922); /* page background */
+  --card: light-dark(#fcf9f2, var(--navy)); /* panels */
+  --side: light-dark(rgb(252 249 242 / 0.78), rgb(36 35 49 / 0.78)); /* frosted sidebar */
+  --ink: light-dark(var(--navy), #f2ecda); /* main text */
+  --mute: light-dark(#6c6052, #b4aa95); /* secondary text */
+  --line: light-dark(#e6dcc6, #383648); /* hairlines */
+  --soft: light-dark(#efe6d2, #302e41); /* link tiles, hover fills */
+  --acc: light-dark(#8a5d26, var(--sand)); /* small labels and links (copper / sand) */
+  --seal: var(--gold); /* nav dot, accent line */
+  --grad-a: var(--copper); /* the sun dot and highlight bar fade from a to b */
+  --grad-b: var(--sand);
+  --btn-bg: light-dark(var(--navy), var(--sand)); /* filled buttons and the active filter */
+  --btn-ink: light-dark(#fcf9f2, var(--navy));
+  --btn-hover: light-dark(var(--umber), #e8d896);
 
-  /* Pastel tints for tags, one per project category */
-  --tint-1: light-dark(#fbe7ea, #3d2c33); /* sakura */
-  --tint-2: light-dark(#ece7f8, #322e47); /* wisteria */
-  --tint-3: light-dark(#e6efdf, #2b3a2e); /* matcha */
-  --tint-4: light-dark(#e3eef5, #28364a); /* sky */
+  /* Tints for tech tags, cycled in order */
+  --tint-1: light-dark(#f3e9c8, #3a3526); /* sand */
+  --tint-2: light-dark(#f0dfc8, #3d2f22); /* copper */
+  --tint-3: light-dark(#e8ded3, #352a21); /* umber */
+  --tint-4: light-dark(#e2e1ea, #2f2e40); /* navy */
 
   --radius: 22px; /* panel corners */
   --radius-sm: 14px; /* image corners */

@@ -117,7 +117,7 @@ main {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--sakura), var(--wisteria));
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
 }
 .side h1 {
   font-size: 28px;
@@ -153,13 +153,13 @@ main {
     color 0.3s var(--ease),
     transform 0.3s var(--ease);
 }
-/* A small sakura dot marks the section you are reading. */
+/* A small accent dot marks the section you are reading. */
 .side-nav a::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--sakura);
+  background: var(--seal);
   margin-left: -16px;
   opacity: 0;
   transform: scale(0.4);
@@ -493,7 +493,7 @@ main {
   background: var(--soft);
 }
 .cmp .b.me {
-  background: linear-gradient(90deg, var(--sakura), var(--wisteria));
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
 }
 .cmp .v {
   color: var(--mute);

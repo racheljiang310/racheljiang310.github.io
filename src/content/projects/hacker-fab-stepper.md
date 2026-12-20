@@ -1,5 +1,5 @@
 ---
-title: Hacker Fab lithography stepper
+title: Hacker Fab Lithography Stepper
 category: Research
 context: CMU Hacker Fab · 2025 to present
 order: 1

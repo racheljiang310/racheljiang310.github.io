@@ -11,7 +11,7 @@ const { seek = true, photo = true } = Astro.props;
   <div class="wrap about">
     <div>
       {photo && <img class="about-photo" src={site.headshot.src} alt={site.headshot.alt} />}
-      <h2>About me</h2>
+      <h2>About Me</h2>
       <p>
         I’m a software engineer who likes working right at the boundary between code and hardware. I’m finishing an M.S. in
         Electrical and Computer Engineering at Carnegie Mellon after a B.S. in Computer Science at UC Santa Barbara.
@@ -33,7 +33,7 @@ const { seek = true, photo = true } = Astro.props;
       ))}
     </dl>
     {seek && (<div class="seek">
-      <b>Looking for new grad roles</b>
+      <b>Looking for New Grad Roles</b>
       <span>Starting May 2027 or later, in hardware–software integration, embedded and systems software, and semiconductor tools.</span>
       <Button href={site.resume} primary newTab>View resume</Button>
     </div>)}

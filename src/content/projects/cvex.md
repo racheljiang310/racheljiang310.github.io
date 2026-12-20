@@ -1,5 +1,5 @@
 ---
-title: CVEx vulnerability explorer
+title: CVEx Vulnerability Explorer
 category: Security
 context: UCSB Computer Security Research · 2023 to 2024
 order: 8
