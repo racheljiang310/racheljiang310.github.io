@@ -1,5 +1,5 @@
 ---
-title: Out-of-order CPU
+title: Out-of-Order CPU
 category: Hardware
 context: CMU Computer Architecture · Fall 2025
 order: 4

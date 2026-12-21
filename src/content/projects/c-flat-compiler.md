@@ -1,5 +1,5 @@
 ---
-title: C-Flat compiler
+title: C-Flat Compiler
 category: Systems
 context: UCSB Compilers · Winter 2024
 order: 7

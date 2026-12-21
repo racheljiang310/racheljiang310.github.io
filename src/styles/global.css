@@ -51,14 +51,23 @@ h3 {
   font-family: var(--font-display);
   font-weight: var(--head-weight);
   letter-spacing: var(--head-tracking);
-  line-height: 1.1;
+  text-transform: var(--head-case);
+  line-height: 1.15;
   margin: 0;
 }
+/* Other header-like labels share the heading case */
+.seek b,
+.empty b,
+.job .co,
+.edu .s {
+  text-transform: var(--head-case);
+  letter-spacing: 0.04em;
+}
 h2 {
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(24px, 2.6vw, 32px);
 }
 h3 {
-  font-size: 21px;
+  font-size: 18px;
 }
 p {
   margin: 0 0 16px;
@@ -117,10 +126,10 @@ main {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--sakura), var(--wisteria));
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
 }
 .side h1 {
-  font-size: 28px;
+  font-size: 22px;
 }
 .side .home {
   text-decoration: none;
@@ -153,13 +162,13 @@ main {
     color 0.3s var(--ease),
     transform 0.3s var(--ease);
 }
-/* A small sakura dot marks the section you are reading. */
+/* A small accent dot marks the section you are reading. */
 .side-nav a::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--sakura);
+  background: var(--seal);
   margin-left: -16px;
   opacity: 0;
   transform: scale(0.4);
@@ -341,7 +350,7 @@ main {
 .figures dt {
   font-family: var(--font-display);
   font-weight: var(--head-weight);
-  letter-spacing: var(--head-tracking);
+  letter-spacing: -0.02em;
   font-weight: 300;
   font-size: 40px;
   line-height: 1;
@@ -362,7 +371,7 @@ main {
 .seek b {
   font-family: var(--font-display);
   font-weight: var(--strong-weight);
-  font-size: 20px;
+  font-size: 15px;
 }
 .seek span {
   color: var(--mute);
@@ -381,7 +390,7 @@ main {
 .job .co {
   font-family: var(--font-display);
   font-weight: var(--strong-weight);
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.3;
 }
 .job .when {
@@ -389,9 +398,9 @@ main {
   font-size: 14px;
 }
 .job h3 {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: var(--strong-weight);
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   margin-bottom: 10px;
 }
 .job ul,
@@ -437,7 +446,7 @@ main {
   letter-spacing: 0.02em;
 }
 .paper h3 {
-  font-size: 24px;
+  font-size: 19px;
   line-height: 1.25;
 }
 .paper h3 a {
@@ -460,7 +469,7 @@ main {
 .paper .big {
   font-family: var(--font-display);
   font-weight: var(--head-weight);
-  letter-spacing: var(--head-tracking);
+  letter-spacing: -0.02em;
   font-weight: 300;
   font-size: 40px;
   line-height: 1;
@@ -493,7 +502,7 @@ main {
   background: var(--soft);
 }
 .cmp .b.me {
-  background: linear-gradient(90deg, var(--sakura), var(--wisteria));
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
 }
 .cmp .v {
   color: var(--mute);
@@ -638,7 +647,7 @@ main {
 .empty b {
   font-family: var(--font-display);
   font-weight: var(--strong-weight);
-  font-size: 20px;
+  font-size: 15px;
 }
 .empty span {
   color: var(--mute);
@@ -658,7 +667,7 @@ main {
 .edu .s {
   font-family: var(--font-display);
   font-weight: var(--strong-weight);
-  font-size: 19px;
+  font-size: 16px;
 }
 .edu .m {
   color: var(--mute);
@@ -822,7 +831,7 @@ main {
   color: var(--acc);
 }
 .writeup h1 {
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(30px, 4vw, 44px);
 }
 .writeup .lede {
   margin: 0;
@@ -843,11 +852,11 @@ main {
   margin: 0 0 1.1em;
 }
 .prose h2 {
-  font-size: clamp(24px, 3vw, 30px);
+  font-size: clamp(20px, 2.4vw, 24px);
   margin: 1.4em 0 0.5em;
 }
 .prose h3 {
-  font-size: 21px;
+  font-size: 17px;
   margin: 1.3em 0 0.4em;
 }
 .prose a {

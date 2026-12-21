@@ -30,9 +30,9 @@ export const nav = [
 
 /** Key numbers shown in the About section. */
 export const stats = [
-  { value: '5', label: 'aerospace internships at SpaceX, Blue Origin and Reliable Robotics' },
+  { value: '5', label: 'Aerospace internships at SpaceX, Blue Origin and Reliable Robotics' },
   { value: '400+', label: 'Falcon and Starship missions supported by flight-reliability software I built' },
-  { value: '2', label: 'research papers, one on arXiv and one in review at ICASSP' },
+  { value: '2', label: 'Research papers, one on arXiv and one in review at ICASSP' },
   { value: '90%+', label: "RF interference accuracy using a quarter of a baseline network's storage" },
 ];
 

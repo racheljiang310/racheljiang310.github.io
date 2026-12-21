@@ -116,13 +116,15 @@ Colors and fonts live in **`src/styles/theme.css`**:
 - **Light and dark mode.** Every color is written `light-dark(LIGHT, DARK)`. The site follows the
   visitor's system setting, and the button at the bottom of the sidebar switches modes (the choice is
   remembered in their browser).
-- **Pastel colors.** `--sakura`, `--wisteria`, `--matcha` and `--sora` are the pastel accents (sun dot,
-  bars, filled buttons), and `--tint-1` to `--tint-4` color the tech tags.
+- **Colors.** `--carbon`, `--steel`, `--slate`, `--powder` and `--platinum` are the palette. The roles below
+  them (`--bg`, `--ink`, `--acc`, `--btn-bg`, ...) pick from it for each mode, and `--tint-1` to `--tint-4`
+  color the tech tags.
 - **Fonts.** Swap the Google Fonts `@import` URL, then change `--font-display` (headings) and
   `--font-body` (text). `--head-weight`, `--body-weight` (paragraphs) and `--strong-weight` (bold words)
   set how heavy text is; `--head-tracking` sets how tight headings are.
-- **Lowercase.** `--text-case: lowercase` shows all text in lowercase. Set it to `none` to show text
-  exactly as written in the content files (write content in normal case either way).
+- **Casing.** Headings use Outfit in ALL CAPS (`--head-case: uppercase`, with `--head-tracking` for letter
+  spacing); write them normally in the files. Other text shows exactly as written, in sentence case.
+  Set `--head-case: none` to show headings as written.
 - **Motion.** `--ease` is the easing curve for button, link and theme-switch transitions.
 - **Shape.** `--radius` sets panel corners and `--radius-sm` sets image corners.
 

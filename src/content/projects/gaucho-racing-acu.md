@@ -1,5 +1,5 @@
 ---
-title: Gaucho Racing accumulator controller
+title: Gaucho Racing Accumulator Controller
 category: Embedded
 context: Formula SAE Electric, UCSB · 2023 to 2025
 order: 6

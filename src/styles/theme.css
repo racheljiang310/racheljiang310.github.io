@@ -7,47 +7,49 @@
  */
 
 /* ---- Fonts --------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Outfit:wght@300..600&display=swap");
 
 :root {
   color-scheme: light dark;
 
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* headings */
+  --font-display: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* headings */
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* text */
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --head-weight: 500; /* headings */
+  --head-weight: 400; /* headings */
   --body-weight: 350; /* paragraphs: light, never bold */
   --strong-weight: 500; /* bold words inside paragraphs */
-  --head-tracking: -0.02em;
-  --text-case: lowercase; /* lowercase | none: set to none to show text as written */
+  --head-case: uppercase; /* uppercase | none: how headings are shown */
+  --head-tracking: 0.1em; /* letter spacing for headings (wide suits all caps) */
+  --text-case: none; /* none | lowercase: lowercase shows every word in lowercase */
 
-  /* ---- Pastel palette (washi paper, sakura, wisteria, matcha, sky) -------- */
-  --washi: #f7f4ef;
-  --sumi: #3b3843; /* soft ink, not pure black */
-  --sakura: #f2c9d0;
-  --wisteria: #cfc6ec;
-  --matcha: #cfe0c3;
-  --sora: #c7dceb;
+  /* ---- Palette: Carbon Black, Cool Steel, Blue Slate, Powder Blue, Platinum ---- */
+  --carbon: #1c2321;
+  --steel: #7d98a1;
+  --slate: #5e6572;
+  --powder: #a9b4c2;
+  --platinum: #eef1ef;
 
   /* ---- Roles --------------------------------------------------------------- */
-  --bg: light-dark(var(--washi), #181923); /* page background */
-  --card: light-dark(#fdfcfa, #20212d); /* panels */
-  --side: light-dark(rgb(253 252 250 / 0.75), rgb(32 33 45 / 0.75)); /* frosted sidebar */
-  --ink: light-dark(var(--sumi), #ebe7f0); /* main text */
-  --mute: light-dark(#86818f, #a29eae); /* secondary text */
-  --line: light-dark(#ece6de, #31323f); /* hairlines */
-  --soft: light-dark(#f1ebe4, #313242); /* tags, link tiles */
-  --acc: light-dark(#7d72ad, #cdc3f2); /* small labels and links (wisteria) */
-  --seal: var(--sakura); /* the sun dot, bars, accent line */
-  --btn-bg: light-dark(#ebe4f7, #3a3552); /* filled buttons (pale wisteria) */
-  --btn-ink: light-dark(var(--sumi), #ebe7f0);
-  --btn-hover: light-dark(#e0d6f3, #463f62);
+  --bg: light-dark(var(--platinum), #111614); /* page background */
+  --card: light-dark(#ffffff, var(--carbon)); /* panels */
+  --side: light-dark(rgb(255 255 255 / 0.72), rgb(28 35 33 / 0.72)); /* frosted sidebar */
+  --ink: light-dark(var(--carbon), var(--platinum)); /* main text */
+  --mute: light-dark(var(--slate), var(--powder)); /* secondary text */
+  --line: light-dark(#dfe4e2, #2d3633); /* hairlines */
+  --soft: light-dark(#eef1ef, #262f2c); /* link tiles, hover fills */
+  --acc: light-dark(#4d6a73, #9fb8c0); /* small labels and links (cool steel, darkened or lightened to read) */
+  --seal: var(--steel); /* nav dot, accent line */
+  --grad-a: var(--steel); /* the sun dot and highlight bar fade from a to b */
+  --grad-b: var(--powder);
+  --btn-bg: light-dark(var(--carbon), var(--platinum)); /* filled buttons and the active filter */
+  --btn-ink: light-dark(var(--platinum), var(--carbon));
+  --btn-hover: light-dark(var(--slate), var(--powder));
 
-  /* Pastel tints for tags, one per project category */
-  --tint-1: light-dark(#fbe7ea, #3d2c33); /* sakura */
-  --tint-2: light-dark(#ece7f8, #322e47); /* wisteria */
-  --tint-3: light-dark(#e6efdf, #2b3a2e); /* matcha */
-  --tint-4: light-dark(#e3eef5, #28364a); /* sky */
+  /* Tints for tech tags, cycled in order */
+  --tint-1: light-dark(#e6edef, #26322f); /* steel */
+  --tint-2: light-dark(#eceff3, #2a2f37); /* powder */
+  --tint-3: light-dark(#e8e9ec, #2b2e34); /* slate */
+  --tint-4: light-dark(#f1f3f2, #252c2a); /* platinum */
 
   --radius: 22px; /* panel corners */
   --radius-sm: 14px; /* image corners */
