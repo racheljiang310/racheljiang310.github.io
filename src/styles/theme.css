@@ -7,19 +7,19 @@
  */
 
 /* ---- Fonts --------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Outfit:wght@300..600&display=swap");
 
 :root {
   color-scheme: light dark;
 
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* headings */
+  --font-display: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* headings */
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* text */
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-  --head-weight: 500; /* headings */
+  --head-weight: 400; /* headings */
   --body-weight: 350; /* paragraphs: light, never bold */
   --strong-weight: 500; /* bold words inside paragraphs */
   --head-case: uppercase; /* uppercase | none: how headings are shown */
-  --head-tracking: 0.06em; /* letter spacing for headings (wide suits all caps) */
+  --head-tracking: 0.1em; /* letter spacing for headings (wide suits all caps) */
   --text-case: none; /* none | lowercase: lowercase shows every word in lowercase */
 
   /* ---- Palette: Carbon Black, Cool Steel, Blue Slate, Powder Blue, Platinum ---- */

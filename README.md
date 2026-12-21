@@ -122,7 +122,7 @@ Colors and fonts live in **`src/styles/theme.css`**:
 - **Fonts.** Swap the Google Fonts `@import` URL, then change `--font-display` (headings) and
   `--font-body` (text). `--head-weight`, `--body-weight` (paragraphs) and `--strong-weight` (bold words)
   set how heavy text is; `--head-tracking` sets how tight headings are.
-- **Casing.** Headings show in ALL CAPS (`--head-case: uppercase`, with `--head-tracking` for letter
+- **Casing.** Headings use Outfit in ALL CAPS (`--head-case: uppercase`, with `--head-tracking` for letter
   spacing); write them normally in the files. Other text shows exactly as written, in sentence case.
   Set `--head-case: none` to show headings as written.
 - **Motion.** `--ease` is the easing curve for button, link and theme-switch transitions.
