@@ -28,6 +28,7 @@ src/
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
   data/photos.ts            the Photography gallery list
+  scenes/*.jsx              the 3D scenes (React Three Fiber); kit.jsx holds what they share
   styles/theme.css          THEME: fonts, accent colors, light/dark colors, corner radius
   styles/global.css         layout and component styles, grouped by section
   layouts/Base.astro        <head>
@@ -108,6 +109,21 @@ are listed in `src/content.config.ts`.
 To add a new kind of section, make a component in `src/components/` that wraps your markup in
 `<Section id="..." title="...">`, import it in `src/pages/index.astro`, and add its id to `nav` in
 `src/data/site.ts` so it shows in the sidebar.
+
+## 3D scenes
+
+Six interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
+Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip` and `memory`.
+
+- **On a job or project:** add `scene: satellites` (any name above) to its file in `src/content/`, or delete
+  that line to remove it. On a project it shows on the project's own page.
+- **Beside a section heading:** `<Section ... scene="booster">`.
+- **Anywhere else:** `<Scene name="chip" />` from `src/components/Scene.astro`.
+- **The word on the memory board:** `word="HELLO"` (and the shorter phone version, `HI`) at the bottom of
+  `Memory.jsx`. Letters it can draw are listed in `FONT` at the top of that file.
+
+Scenes load just before they scroll into view and pause off screen. The 3D library is about 330 KB
+compressed and shared by all of them.
 
 ## Change the theme
 

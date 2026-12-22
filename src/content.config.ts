@@ -3,9 +3,11 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { sceneNames } from './data/scenes';
 
 const link = z.object({ label: z.string(), url: z.string().url() });
 const image = z.object({ src: z.string(), alt: z.string() });
+const scene = z.enum(sceneNames);
 
 /** Projects: shown as cards in "Projects", filterable by category. */
 const projects = defineCollection({
@@ -23,6 +25,8 @@ const projects = defineCollection({
     image: image.optional(),
     /** Optional monospace art shown on the card, used by the ORCAduino card. */
     ascii: z.string().optional(),
+    /** Optional 3D scene at the top of the project's own page. */
+    scene: scene.optional(),
     /** Set true to hide a project without deleting it. */
     draft: z.boolean().default(false),
   }),
@@ -54,6 +58,8 @@ const experience = defineCollection({
     period: z.string(),
     location: z.string(),
     order: z.number(),
+    /** Optional 3D scene under the bullets. */
+    scene: scene.optional(),
   }),
 });
 

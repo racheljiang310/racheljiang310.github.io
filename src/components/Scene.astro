@@ -1,0 +1,24 @@
+---
+// A 3D scene (React Three Fiber). Each one loads just before it scrolls into view, and pauses off screen.
+// Size it from the page: it fills the box it is given. Scenes live in src/scenes/.
+import Booster from '../scenes/Booster.jsx';
+import Chip from '../scenes/Chip.jsx';
+import Constellation from '../scenes/Constellation.jsx';
+import Layers from '../scenes/Layers.jsx';
+import Memory from '../scenes/Memory.jsx';
+import Stepper from '../scenes/Stepper.jsx';
+import type { SceneName } from '../data/scenes';
+interface Props {
+  name: SceneName;
+}
+const { name } = Astro.props;
+const soon = { rootMargin: '300px' };
+---
+<div class="scene" data-scene={name}>
+  {name === 'booster' && <Booster client:visible={soon} />}
+  {name === 'chip' && <Chip client:visible={soon} />}
+  {name === 'satellites' && <Constellation client:visible={soon} />}
+  {name === 'alignment' && <Layers client:visible={soon} />}
+  {name === 'memory' && <Memory client:visible={soon} />}
+  {name === 'stepper' && <Stepper client:visible={soon} />}
+</div>
