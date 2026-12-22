@@ -4,6 +4,6 @@ import Section from './Section.astro';
 import JobRow from './JobRow.astro';
 const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Section id="experience" title="Experience" lede="Test, integration and operations software for vehicles that fly.">
+<Section id="experience" title="Experience" lede="Test, integration and operations software for vehicles that fly." scene="booster">
   <div class="tl">{jobs.map((job) => <JobRow job={job} />)}</div>
 </Section>

@@ -236,6 +236,7 @@ main {
 }
 .theme-toggle:hover {
   background: var(--btn-bg);
+  color: var(--btn-ink);
 }
 .theme-toggle:active {
   transform: scale(0.96);
@@ -330,7 +331,6 @@ main {
   object-position: 50% 30%;
   display: block;
   border-radius: var(--radius-sm);
-  margin-bottom: 36px;
 }
 .about h2 {
   margin-bottom: 16px;
@@ -710,6 +710,10 @@ main {
 }
 .links a:hover {
   background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.links a:hover small {
+  color: inherit;
 }
 .links small {
   display: block;
@@ -916,4 +920,74 @@ main {
 .proj.has-page:hover img {
   transform: scale(1.01);
   opacity: 0.92;
+}
+
+/* ---- 3D scenes (src/scenes/) ------------------------------------------------------------ */
+.band {
+  container-type: inline-size;
+}
+.scene {
+  position: relative;
+  height: 340px;
+}
+.scene astro-island {
+  display: contents;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+/* A heading or photo on the left with a scene on the right, using the panel's full width. */
+.with-scene,
+.about-top {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 32px;
+  width: min(100cqw, 1000px);
+}
+.with-scene .scene {
+  height: 410px;
+}
+/* The booster flies in from above, so soften the top edge. */
+.scene[data-scene="booster"] {
+  mask-image: linear-gradient(transparent, #000 10%);
+}
+.about-top {
+  margin-bottom: 36px;
+}
+.about-top .scene {
+  height: 100%;
+}
+/* A scene that fills a whole panel. */
+.scene-band {
+  padding: 0;
+  overflow: hidden;
+}
+.scene-band .scene {
+  height: clamp(300px, 34vw, 440px);
+}
+.writeup .scene {
+  height: 420px;
+}
+.nogl {
+  color: var(--mute);
+  font-size: 14px;
+}
+@container (max-width: 620px) {
+  .with-scene,
+  .about-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .with-scene .scene,
+  .about-top .scene {
+    height: 340px;
+  }
 }

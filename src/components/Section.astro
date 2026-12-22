@@ -1,20 +1,27 @@
 ---
 // A full-width band: a header (heading + optional italic intro) and a body (the slot).
 // `class` adds a variant (e.g. "res" for the tinted research band).
+import Scene from './Scene.astro';
+import type { SceneName } from '../data/scenes';
 interface Props {
   id?: string;
   title?: string;
   lede?: string;
   class?: string;
+  /** Optional 3D scene beside the heading. */
+  scene?: SceneName;
 }
-const { id, title, lede, class: variant } = Astro.props;
+const { id, title, lede, class: variant, scene } = Astro.props;
 ---
 <section class:list={['band', variant]} id={id}>
   <div class="wrap sec">
     {(title || lede) && (
-      <header class="sec-head">
-        {title && <h2>{title}</h2>}
-        {lede && <p class="lede">{lede}</p>}
+      <header class:list={['sec-head', { 'with-scene': scene }]}>
+        <div>
+          {title && <h2>{title}</h2>}
+          {lede && <p class="lede">{lede}</p>}
+        </div>
+        {scene && <Scene name={scene} />}
       </header>
     )}
     <div class="sec-body"><slot /></div>

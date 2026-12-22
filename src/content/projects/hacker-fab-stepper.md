@@ -3,6 +3,7 @@ title: Hacker Fab Lithography Stepper
 category: Research
 context: CMU Hacker Fab · 2025 to present
 order: 1
+scene: alignment
 tech: [Python, RF-DETR, OpenCV, Raspberry Pi Pico]
 links:
   - { label: Multi-layer tiling docs, url: "https://docs.hackerfab.org/home/fab-toolkit/lithography-stepper/multi-layer-tiling" }
