@@ -161,6 +161,12 @@ Colors and fonts live in **`src/styles/theme.css`**:
 
 Layout and component styles are in `src/styles/global.css`, grouped by section.
 
+## Sizing
+
+Text, spacing, stamps and 3D scenes all grow and shrink with the window. Sizes in `src/styles/global.css` are in
+`rem`, and the `html { font-size: ... }` rule at the top sets how fast a `rem` grows (16px at 1440px wide, about 22px
+at 2560px). Change that one rule to make the whole site larger or smaller, and use `rem` rather than `px` for new sizes.
+
 ## Add photos
 
 Put JPEGs in `public/img/photos/` (about 1600px on the long side), then add a line per photo in

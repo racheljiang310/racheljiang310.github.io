@@ -149,7 +149,7 @@ export default function StampDeck({ items }) {
     if (!canDraw()) return;
     let made = [];
     let gone = false;
-    Promise.all(items.map((info) => paintPiece(stampPiece(info), 640))).then((sheets) => {
+    Promise.all(items.map((info) => paintPiece(stampPiece(info), 900))).then((sheets) => {
       if (gone) return;
       made = sheets.map((c) => {
         const t = new THREE.CanvasTexture(c);
