@@ -3,6 +3,7 @@ title: NeuTNN-RFIC
 category: Research
 context: CMU NeuroAI Lab · 2026 to present
 order: 2
+stamp: { name: NeuTNN-RFIC, value: 10 kB }
 tech: [Python, Jupyter, SNN/TNN]
 links:
   - { label: Code on GitHub, url: "https://github.com/racheljiang310/neutnn-rf" }

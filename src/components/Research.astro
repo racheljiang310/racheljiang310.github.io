@@ -1,14 +1,58 @@
 ---
-import { getCollection } from 'astro:content';
+// The papers as a deck of large postcards with live scenes. Picking one opens the paper's own page.
 import Section from './Section.astro';
-import PaperCard from './PaperCard.astro';
-const papers = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+import Piece from './Piece.astro';
+import Postcard from './Postcard.astro';
+import { cardInfo, getPapers, paperUrl } from '../lib/research';
+
+const papers = await getPapers();
+const first = papers[0];
 ---
 <Section
   id="research"
-  scene="stepper"
   title="Research"
-  lede="Neuromorphic computing for RF signals, and open-source tools for making chips outside a commercial fab."
+  lede="Neuromorphic computing for RF signals, and open-source tools for making chips outside a commercial fab. Pick a postcard to read more."
 >
-  <div class="papers">{papers.map((paper) => <PaperCard paper={paper} />)}</div>
+  <div class="deck">
+    <div class="cards">{papers.map((paper, i) => <Postcard paper={paper} depth={i} />)}</div>
+    <div class="deck-bar">
+      <button type="button" class="deck-step" data-step="-1" aria-label="Previous postcard">←</button>
+      <div class="deck-now" aria-live="polite">
+        <a class="deck-title" href={paperUrl(first.id)}>{first.data.title}</a>
+        <span class="deck-context">{first.data.status}</span>
+      </div>
+      <button type="button" class="deck-step" data-step="1" aria-label="Next postcard">→</button>
+    </div>
+  </div>
+  <ul class="deck-list">
+    {papers.map((p) => (
+      <li data-id={p.id}>
+        <a href={paperUrl(p.id)}>
+          <Piece kind="postcard" info={cardInfo(p)} />
+          <span><b>{p.data.title}</b><small>{p.data.status}</small><small>{p.data.highlight.value} {p.data.highlight.label}</small></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <script is:inline>
+    // Coming back from a paper: put its postcard at the front, with its last still, before the page first paints.
+    {
+      const id = document.referrer.startsWith(location.origin) && document.referrer.match(/\/research\/([^/]+)\/?$/)?.[1];
+      const cards = [...document.querySelectorAll('.cards .card')];
+      const at = cards.findIndex((c) => c.dataset.id === id);
+      if (at >= 0) {
+        cards.forEach((c, i) => {
+          const depth = (i - at + cards.length) % cards.length;
+          c.style.setProperty('--d', depth);
+          c.inert = depth > 0;
+        });
+        const still = sessionStorage.getItem(`still:${id}`);
+        if (still) cards[at].querySelector('.scene')?.style.setProperty('background-image', `url(${still})`);
+      }
+    }
+  </script>
 </Section>
+
+<script>
+  import '../stamps/cards';
+</script>

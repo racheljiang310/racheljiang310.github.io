@@ -18,17 +18,20 @@ npm run build     # production build into dist/ (CI runs this too)
 ```
 src/
   pages/index.astro         the page: which sections appear, in what order
-  components/               reusable pieces (Sidebar, ThemeToggle, ProjectCard, PaperCard, JobRow, Section, ...)
+  components/               reusable pieces (Sidebar, ThemeToggle, Postcard, Piece, Postmark, JobRow, Section, ...)
   content/
-    projects/*.md           one file per project card (Projects section)
+    projects/*.md           one file per project: a stamp in the deck, and its postcard page
     experience/*.md         one file per job           (Experience timeline)
-    research/*.md           one file per paper         (Research section)
+    research/*.md           one file per paper: a postcard in the deck, and its own page
     writeups/*.md           optional long write-up shown on /projects/<name>/
   pages/projects/[slug].astro  the layout of a project's own page
+  pages/research/[slug].astro  the layout of a paper's own page
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
   data/photos.ts            the Photography gallery list
   scenes/*.jsx              the 3D scenes (React Three Fiber); kit.jsx holds what they share
+  stamps/art.ts             the picture on each project's stamp
+  stamps/postcard.ts        the picture on each paper's postcard
   styles/theme.css          THEME: fonts, accent colors, light/dark colors, corner radius
   styles/global.css         layout and component styles, grouped by section
   layouts/Base.astro        <head>
@@ -36,9 +39,8 @@ public/                     files served as-is: images (public/img), resume PDF
 ```
 
 The idea: **components are the classes, content files are the instances.**
-`ProjectCard.astro` defines how a project looks once; each file in `src/content/projects/`
-declares one project. `Projects.astro` loads them all with `getCollection('projects')` and
-renders a `<ProjectCard>` for each.
+`Piece.astro` defines how a stamp looks once; each file in `src/content/projects/`
+declares one project. `Projects.astro` loads them all with `getProjects()` and deals them into the deck.
 
 ## Add a new project
 
@@ -48,8 +50,9 @@ renders a `<ProjectCard>` for each.
    ---
    title: My project
    category: Embedded            # becomes a filter chip; a new category adds a new chip
-   context: Personal · 2027      # the small grey line at the top of the card
+   context: Personal · 2027      # the small grey line under the title
    order: 3                      # lower shows first
+   stamp: { name: My Project, value: 5 V }   # optional: short name and "price" printed on the stamp
    tech: [C++, Zephyr]
    links:
      - { label: View code on GitHub, url: "https://github.com/racheljiang310/my-project" }
@@ -67,26 +70,38 @@ renders a `<ProjectCard>` for each.
 If you misspell a field or leave out a required one, `npm run build` fails with a message
 naming the file and field, so mistakes don't reach the live site.
 
+## Draw its stamp
+
+A new project gets a plain sun-over-water stamp. To give it its own picture, add an entry named after the
+project's file to `ART` in `src/stamps/art.ts`: a background color, a lettering color and some SVG shapes.
+The same drawing is used in the 3D deck, the list and the postcard.
+
+The deck itself is `src/scenes/StampDeck.jsx`; without 3D graphics the page shows the front stamp flat.
+
+Papers are large postcards (`src/components/Postcard.astro`) with a live 3D scene as the picture. In the paper's
+file, `scene:` picks the scene and `card:` sets the lettering. Colors and the small version used in lists are in
+`src/stamps/postcard.ts`.
+
 ## Give a project its own page
 
-Every project card is clickable and opens its own page at `/projects/<name>/`. Without a write-up,
-the page shows the card's summary and a "write-up coming soon" note; add a write-up to replace that
+Every stamp opens that project's postcard at `/projects/<name>/`. Without a write-up,
+the postcard shows the project's summary and a "write-up coming soon" note; add a write-up to replace that
 with a longer description and photos.
 
 1. Copy `src/content/writeups/_TEMPLATE.md` to `src/content/writeups/<name>.md`, where `<name>` is
    the project's file name in `src/content/projects/` (e.g. `orcaduino.md` for `projects/orcaduino.md`).
    The build fails with a clear message if the names don't match.
 2. Write the body in Markdown: paragraphs, `## Headings`, lists, links, code blocks.
-   The page header (title, context, links, tech, cover photo) comes from the project file, so
+   The rest of the postcard (stamp, title, context, links, tech, photo) comes from the project file, so
    there's nothing to repeat. Optional frontmatter: `subtitle` (a line under the title) and
-   `draft: true` (hides the page and un-links the card).
+   `draft: true` (falls back to the summary).
 3. Photos: put them in a folder named after the project next to the write-up, e.g.
    `src/content/writeups/orcaduino/board.jpg`, and add them with
    `![What the photo shows](./orcaduino/board.jpg)`. They're resized and compressed at build time.
    An `*italic line*` directly under a photo (no blank line between) becomes its caption.
 4. `npm run dev`, open http://localhost:4321/projects/orcaduino/ to check it.
 
-Page styles are the `.writeup` and `.prose` rules at the end of `src/styles/global.css`, and they use
+Postcard styles are the `.postcard` and `.prose` rules in `src/styles/global.css`, and they use
 the theme colors and fonts like everything else.
 
 Jobs (`src/content/experience/`) and papers (`src/content/research/`) work the same way. Their fields
@@ -112,11 +127,11 @@ To add a new kind of section, make a component in `src/components/` that wraps y
 
 ## 3D scenes
 
-Six interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
-Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip` and `memory`.
+Seven interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
+Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip`, `memory` and `spikes`.
 
-- **On a job or project:** add `scene: satellites` (any name above) to its file in `src/content/`, or delete
-  that line to remove it. On a project it shows on the project's own page.
+- **On a job, project or paper:** add `scene: satellites` (any name above) to its file in `src/content/`, or delete
+  that line to remove it. On a project it shows on the project's own page; on a paper it is the picture on its postcard.
 - **Beside a section heading:** `<Section ... scene="booster">`.
 - **Anywhere else:** `<Scene name="chip" />` from `src/components/Scene.astro`.
 - **The word on the memory board:** `word="HELLO"` (and the shorter phone version, `HI`) at the bottom of

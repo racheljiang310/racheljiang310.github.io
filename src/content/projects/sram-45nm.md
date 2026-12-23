@@ -3,6 +3,7 @@ title: 6T SRAM in 45nm
 category: Hardware
 context: CMU Digital Integrated Circuits · Fall 2026
 order: 5
+stamp: { name: 6T SRAM, value: 45 nm }
 tech: [Cadence Virtuoso, 45nm GPDK]
 image:
   src: /img/sram.jpg

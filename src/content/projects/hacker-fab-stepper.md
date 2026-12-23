@@ -3,6 +3,7 @@ title: Hacker Fab Lithography Stepper
 category: Research
 context: CMU Hacker Fab · 2025 to present
 order: 1
+stamp: { name: Litho Stepper, value: "<2 µm" }
 scene: alignment
 tech: [Python, RF-DETR, OpenCV, Raspberry Pi Pico]
 links:

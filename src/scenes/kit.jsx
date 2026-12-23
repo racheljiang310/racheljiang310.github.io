@@ -86,19 +86,49 @@ function Fit({ narrow, ...view }) {
   return null;
 }
 
+/** Lets the page take a picture of the scene: `stage.still()` returns an image URL. */
+function Still({ box }) {
+  const { gl, scene, camera } = useThree();
+  const frames = useRef(0);
+  useEffect(() => {
+    box.current.still = () => {
+      gl.render(scene, camera);
+      return gl.domElement.toDataURL('image/webp', 0.9);
+    };
+  }, [gl, scene, camera]);
+  useFrame(() => {
+    if (++frames.current === 3) box.current.classList.add('drawn');
+  });
+  return null;
+}
+
 export function Stage({ label, dark, view, env = [0.75, 0.4], children }) {
   const box = useRef(null);
   const pointer = useRef({ x: 0, y: 0, over: false, down: false, drag: 0, taps: 0 });
   const [near, setNear] = useState(false);
   const [seen, setSeen] = useState(false);
+  // A scene on a postcard that is not at the front of its deck rests after its first frames.
+  const [resting, setResting] = useState(false);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
     const pre = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '400px' });
     io.observe(box.current);
     pre.observe(box.current);
+    const card = box.current.closest('.card');
+    let timer;
+    const sync = () => {
+      clearTimeout(timer);
+      if (card.inert) timer = setTimeout(() => setResting(true), 2500);
+      else setResting(false);
+    };
+    const watch = card && new MutationObserver(sync);
+    watch?.observe(card, { attributes: true, attributeFilter: ['inert'] });
+    if (card) sync();
     return () => {
       io.disconnect();
       pre.disconnect();
+      watch?.disconnect();
+      clearTimeout(timer);
     };
   }, []);
   const move = (e) => {
@@ -135,13 +165,14 @@ export function Stage({ label, dark, view, env = [0.75, 0.4], children }) {
           <Canvas
             shadows="percentage"
             dpr={[1, 1.75]}
-            frameloop={seen ? 'always' : 'never'}
+            frameloop={!seen ? 'never' : resting ? 'demand' : 'always'}
             camera={{ fov: 28, near: 0.1, far: 80 }}
             gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping }}
           >
             <PointerCtx.Provider value={pointer}>
               <Studio level={dark ? env[1] : env[0]} />
               <Fit {...view} />
+              <Still box={box} />
               {children}
             </PointerCtx.Provider>
           </Canvas>

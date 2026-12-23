@@ -1,4 +1,5 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { StampInfo } from '../stamps/stamp';
 
 /** Visible projects, sorted by `order`. */
 export async function getProjects() {
@@ -38,3 +39,10 @@ export async function getProjectPages() {
 
 /** URL of a project's page. */
 export const projectUrl = (id: string) => `/projects/${id}/`;
+
+/** What is printed on a project's stamp. */
+export const stampInfo = ({ id, data }: CollectionEntry<'projects'>): StampInfo => ({
+  id,
+  name: data.stamp?.name ?? data.title,
+  value: data.stamp?.value,
+});

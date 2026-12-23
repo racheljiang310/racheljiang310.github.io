@@ -1,0 +1,10 @@
+---
+// A stamp or postcard as a flat picture. The drawings are in src/stamps/art.ts and src/stamps/postcard.ts.
+import { pieceSvg } from '../stamps/piece';
+import { stampPiece, type StampInfo } from '../stamps/stamp';
+import { cardPiece, type CardInfo } from '../stamps/postcard';
+type Props = { kind: 'stamp'; info: StampInfo } | { kind: 'postcard'; info: CardInfo };
+const props = Astro.props;
+const svg = pieceSvg(props.kind === 'stamp' ? stampPiece(props.info) : cardPiece(props.info));
+---
+<span class:list={['piece', props.kind]} set:html={svg} />

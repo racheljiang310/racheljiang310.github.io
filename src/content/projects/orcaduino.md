@@ -3,6 +3,7 @@ title: ORCAduino
 category: Fun
 context: Side project · C++ on Arduino
 order: 9
+stamp: { name: ORCAduino, value: Uno }
 tech: [C++, Arduino, PlatformIO]
 links:
   - { label: View code on GitHub, url: "https://github.com/racheljiang310/orcaduino" }

@@ -1,47 +1,76 @@
 ---
-// One page per project, at /projects/<file name>/.
-// The header (title, context, links, tech, photo) comes from src/content/projects/<name>.md.
-// The body is the write-up in src/content/writeups/<name>.md if there is one,
+// One postcard per project, at /projects/<file name>/.
+// The stamp, title, context, links, tech and photo come from src/content/projects/<name>.md.
+// The message is the write-up in src/content/writeups/<name>.md if there is one,
 // otherwise the project's own summary bullets.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import Contact from '../../components/Contact.astro';
+import Postmark from '../../components/Postmark.astro';
 import Scene from '../../components/Scene.astro';
-import { getProjectPages } from '../../lib/projects';
+import Piece from '../../components/Piece.astro';
+import { ART, C } from '../../stamps/art';
+import { getProjectPages, projectUrl, stampInfo } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  return (await getProjectPages()).map(({ project, writeup }) => ({
+  const pages = await getProjectPages();
+  return pages.map(({ project, writeup }, i) => ({
     params: { slug: project.id },
-    props: { project, writeup },
+    props: {
+      project,
+      writeup,
+      neighbors: [
+        { label: 'Previous', to: pages[(i - 1 + pages.length) % pages.length].project },
+        { label: 'Next', to: pages[(i + 1) % pages.length].project },
+      ],
+    },
   }));
 }
 
-const { project, writeup } = Astro.props;
+const { project, writeup, neighbors } = Astro.props;
 const d = project.data;
 const subtitle = writeup?.data.subtitle;
 const { Content } = await render(writeup ?? project);
+// The postmark carries the first year in the context line, or the category when there is none.
+const mark = d.context.match(/\b20\d\d\b/)?.[0] ?? d.category.toUpperCase();
 ---
 <Base title={d.title} description={subtitle}>
   <Sidebar />
-  <main>
-  <section class="band writeup">
-    <article class="wrap">
-      <a class="back" href="/#projects">← All projects</a>
-      <header>
-        <div class="top"><span class="tag">{d.category}</span><span>{d.context}</span></div>
+  <main class="mail">
+    <a class="back" href="/#projects">← All stamps</a>
+    <article class="postcard">
+      <div class="message">
         <h1>{d.title}</h1>
         {subtitle && <p class="lede">{subtitle}</p>}
+        {!writeup && d.ascii && <pre class="ascii" aria-hidden="true">{d.ascii.trimEnd()}</pre>}
+        <div class="prose"><Content /></div>
+        {!writeup && <p class="pending">A longer write-up is coming soon.</p>}
+      </div>
+      <div class="address">
+        <div class="franking landed"><Piece kind="stamp" info={stampInfo(project)} /><Postmark mark={mark} onDark={ART[project.id]?.field === C.carbon} /></div>
+        <div class="lines">
+          {[...d.context.split(' · '), d.category].map((l) => <span>{l}</span>)}
+        </div>
         {d.links.length > 0 && <div class="plinks">{d.links.map((l) => <a class="plink" href={l.url}>{l.label}</a>)}</div>}
         {d.tech.length > 0 && <div class="stack-l">{d.tech.map((t) => <span>{t}</span>)}</div>}
-      </header>
-      {d.scene && <Scene name={d.scene} />}
-      {d.image && <img class="cover" src={d.image.src} alt={d.image.alt} />}
-      <div class="prose"><Content /></div>
-      {!writeup && <p class="pending">A longer write-up is coming soon.</p>}
-      <a class="back" href="/#projects">← All projects</a>
+      </div>
     </article>
-  </section>
-  <Contact />
+    {/* The picture sides: the project's 3D scene and photo. */}
+    {d.scene && <div class="postcard picture"><Scene name={d.scene} /></div>}
+    {d.image && <div class="postcard picture"><img src={d.image.src} alt={d.image.alt} /></div>}
+    <nav class="neighbors" aria-label="More projects">
+      {neighbors.map(({ label, to }) => (
+        <a href={projectUrl(to.id)}>
+          <Piece kind="stamp" info={stampInfo(to)} />
+          <span><small>{label}</small><b>{to.data.title}</b></span>
+        </a>
+      ))}
+    </nav>
+    <Contact />
   </main>
 </Base>
+
+<script>
+  import '../../stamps/neighbors';
+</script>
