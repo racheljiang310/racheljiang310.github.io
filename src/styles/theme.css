@@ -51,8 +51,8 @@
   --tint-3: light-dark(#e8e9ec, #2b2e34); /* slate */
   --tint-4: light-dark(#f1f3f2, #252c2a); /* platinum */
 
-  --radius: 22px; /* panel corners */
-  --radius-sm: 14px; /* image corners */
+  --radius: 1.375rem; /* panel corners */
+  --radius-sm: 0.875rem; /* image corners */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* soft ease-out for every motion */
 }
 :root[data-theme="light"] {
