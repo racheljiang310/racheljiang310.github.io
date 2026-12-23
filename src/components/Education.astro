@@ -1,4 +1,6 @@
 ---
+// Degrees and toolkit side by side. The satellite globe rises from the panel's bottom edge, under the degrees.
+import Scene from './Scene.astro';
 import { education, skills } from '../data/site';
 ---
 <section class="band" id="education">
@@ -24,5 +26,6 @@ import { education, skills } from '../data/site';
         ))}
       </dl>
     </div>
+    <div class="horizon"><Scene name="satellites" /></div>
   </div>
 </section>

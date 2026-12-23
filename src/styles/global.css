@@ -268,7 +268,8 @@ main {
 .band {
   background: var(--card);
   border-radius: var(--radius);
-  padding: clamp(1.75rem, 4.5vw, 4rem);
+  --band-pad: clamp(1.75rem, 4.5vw, 4rem);
+  padding: var(--band-pad);
 }
 .sec-head {
   margin-bottom: 2.75rem;
@@ -558,9 +559,37 @@ main {
   display: grid;
   gap: 3rem;
 }
+/* The globe rises from the panel's bottom edge: a square scene, cut off by the panel a little below its middle.
+   It takes the room left under the degrees, or sits under the toolkit when the columns stack. */
+#education {
+  overflow: clip;
+}
+.horizon {
+  position: relative;
+  height: 60cqw;
+  margin-bottom: calc(-1 * var(--band-pad));
+  container-type: size;
+}
+.horizon .scene {
+  --size: min(100cqw, 165cqh);
+  position: absolute;
+  top: calc(var(--size) * -0.05); /* the scene has a little air above the satellites */
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+}
 @container (min-width: 760px) {
   .two {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(calc(16rem - var(--band-pad)), 1fr);
+    row-gap: 0;
+  }
+  .two > :nth-child(2) {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .horizon {
+    grid-area: 2 / 1;
+    height: auto;
   }
 }
 .two h2 {
