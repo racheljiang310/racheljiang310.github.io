@@ -48,17 +48,6 @@ const cloud =
   `<g fill="#fff"><circle cx="92" cy="122" r="24"/><circle cx="122" cy="104" r="33"/><circle cx="154" cy="124" r="21"/><rect x="70" y="118" width="104" height="28" rx="14"/></g>` +
   line('M120 154v14M106 158v9M134 158v9', C.carbon, 1.6);
 
-// Instructions enter in order, run out of order.
-const issue = [3, 0, 5, 1, 4, 2];
-const reorder =
-  issue
-    .map((to, i) => {
-      const [a, b] = [86 + i * 28, 86 + to * 28];
-      const hot = i === 2;
-      return line(`M52 ${a}C120 ${a} 120 ${b} 188 ${b}`, hot ? '#fff' : C.powder, hot ? 3 : 1.5) + dot(52, a, 6, hot ? '#fff' : C.powder) + box(182, b - 6, 12, 12, hot ? '#fff' : C.powder, 2);
-    })
-    .join('');
-
 // Bit cells around a central decoder, one word line lit.
 const bits = [0b10110010, 0b01101001, 0b11010110, 0b00101101, 0b10011010, 0b01110100, 0b11001011, 0b00110110];
 const cells =
@@ -118,7 +107,6 @@ export const ART: Record<string, Art> = {
   'hacker-fab-stepper': { field: C.steel, ink: '#ffffff', draw: stepper },
   'neutnn-rfic': { field: C.carbon, ink: C.platinum, draw: spikes },
   'cloudfs-myftl': { field: C.powder, ink: C.carbon, draw: cloud },
-  'ooo-cpu': { field: C.slate, ink: C.platinum, draw: reorder },
   'sram-45nm': { field: '#e3e8e8', ink: C.carbon, draw: cells },
   'gaucho-racing-acu': { field: C.steel, ink: '#ffffff', draw: pack },
   'c-flat-compiler': { field: '#e3e8e8', ink: C.carbon, draw: flat },
