@@ -404,42 +404,27 @@ main {
   margin-bottom: 10px;
 }
 .job ul,
-.paper ul,
-.proj ul {
+.paper ul {
   margin: 0;
   padding-left: 18px;
   color: var(--mute);
 }
 .job li,
-.paper li,
-.proj li {
+.paper li {
   margin-bottom: 8px;
 }
 
 /* ---- Research -------------------------------------------------------------------- */
-.papers,
-.grid {
+.papers {
   display: grid;
   gap: 56px;
 }
-.paper,
-.proj {
+.paper {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-/* Cards fade in when a filter chip shows them */
-.proj:not([hidden]) {
-  animation: fade-up 0.45s var(--ease);
-}
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-.paper .st,
-.proj .tag {
+.paper .st {
   color: var(--acc);
   font-size: 13.5px;
   font-weight: 400;
@@ -546,33 +531,6 @@ main {
 .chips button[aria-pressed="true"]:hover {
   background: var(--btn-bg);
   color: var(--btn-ink);
-}
-.proj img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  display: block;
-  border-radius: var(--radius-sm);
-  background: var(--soft);
-}
-.proj .top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--mute);
-  font-size: 13.5px;
-}
-.proj pre {
-  margin: 0;
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  background: var(--soft);
-  color: var(--acc);
-  font: 15px/1.35 var(--font-mono);
-  letter-spacing: 0.2em;
-}
-.proj p {
-  color: var(--mute);
 }
 .plinks {
   display: flex;
@@ -771,81 +729,350 @@ main {
   }
 }
 
-/* ---- Clickable project cards (cards with a write-up in src/content/writeups/) -------- */
-.proj.has-page {
-  position: relative;
+/* ---- Stamps ------------------------------------------------------------------------------ */
+.stamp {
+  display: block;
+  aspect-ratio: 4/5;
 }
-.card-link {
+.stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1px 1.5px rgb(28 35 33 / 0.28));
+}
+.deck {
+  width: min(100cqw, 1000px);
+  margin-bottom: 40px;
+}
+.deck-stage {
+  position: relative;
+  height: 430px;
+  margin-top: -20px;
+  container-type: size;
+}
+.deck-stage astro-island {
+  display: contents;
+}
+/* The flat front stamp. --u is one unit of the 3D deck in pixels: keep these numbers in step with
+   `view` in src/scenes/StampDeck.jsx, where the front stamp is 2 units wide. */
+.deck-front {
+  --u: min(100cqw / 8.9, 100cqh / 3.5);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(2 * var(--u));
+  translate: -50% -50%;
+  pointer-events: none;
+  view-transition-name: stamp;
+  transition: opacity 0.09s linear;
+}
+@container (max-aspect-ratio: 17/10) {
+  .deck-front {
+    --u: min(100cqw / 3.5, 100cqh / 3.5);
+  }
+}
+.deck-stage.ready:not(.leaving) .deck-front {
+  opacity: 0;
+}
+/* On phones the deck runs to the panel's edges and fades out there. */
+@container (max-width: 620px) {
+  .deck-stage {
+    height: 370px;
+    margin-inline: calc(-1 * clamp(28px, 4.5vw, 64px));
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+.deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.deck-now {
+  flex: 0 1 440px;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.deck-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: var(--head-tracking);
+  text-transform: var(--head-case);
   text-decoration: none;
 }
-.proj.has-page:hover .card-link {
+.deck-title:hover {
   text-decoration: underline;
 }
-/* Stretch the title link over the whole card; the card's own links sit above it. */
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.deck-context {
+  color: var(--mute);
+  font-size: 14px;
 }
-.card-link:focus-visible {
-  outline: none;
+.deck-step {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  font: 400 16px var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.2s var(--ease);
 }
-.proj.has-page:has(.card-link:focus-visible) {
-  outline: 2px solid var(--acc);
-  outline-offset: 6px;
+.deck-step:hover {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.deck-step:active {
+  transform: scale(0.94);
+}
+.stamp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 4px 16px;
+}
+.stamp-list a,
+.neighbors a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease);
+}
+.stamp-list a {
+  margin: 0 -12px;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
 }
-.proj.has-page .plinks a {
-  position: relative;
-  z-index: 1;
+.stamp-list a:hover,
+.stamp-list .now a {
+  background: var(--soft);
 }
-.proj .more {
-  color: var(--acc);
-  font-size: 15px;
+.stamp-list .stamp {
+  flex: none;
+  width: 40px;
+}
+.stamp-list b,
+.neighbors b {
+  display: block;
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.stamp-list small,
+.neighbors small {
+  display: block;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
-/* ---- Project page (/projects/<slug>/) -------------------------------------------------- */
-.writeup .wrap {
+/* ---- Postcards (/projects/<slug>/) ------------------------------------------------------- */
+.mail > .back {
+  justify-self: start;
+  padding: 14px 4px 4px;
+  color: var(--mute);
+  text-decoration: none;
+  font-size: 15px;
+}
+.mail > .back:hover {
+  color: var(--ink);
+}
+.postcard {
+  container-type: inline-size;
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgb(28 35 33 / 0.08),
+    0 12px 32px -12px rgb(28 35 33 / 0.16);
+}
+article.postcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  container-type: normal;
+  padding: clamp(24px, 3.4vw, 48px) 0;
+}
+.message,
+.address {
+  padding: 0 clamp(24px, 3.4vw, 48px);
+}
+.message {
+  min-height: 440px;
+  max-width: 820px;
+}
+.message h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  overflow-wrap: break-word;
+}
+.message .prose {
+  margin-top: 28px;
+}
+.message .prose > ul {
+  list-style: none;
+  padding: 0;
+}
+.message .prose > ul > li {
+  margin-bottom: 1em;
+}
+.message .ascii {
+  margin: 28px 0 0;
+  color: var(--acc);
+  font: 17px/1.4 var(--font-mono);
+  letter-spacing: 0.3em;
+}
+.message .pending {
+  margin: 32px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+.address {
+  border-left: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
-.writeup .back {
-  color: var(--mute);
-  text-decoration: none;
+.franking {
+  position: relative;
+  align-self: flex-end;
+  width: 150px;
+}
+.franking .stamp {
+  view-transition-name: stamp;
+}
+/* Inked across the stamp's lower left corner. */
+.postmark {
+  position: absolute;
+  right: 26px;
+  bottom: -14px;
+  width: 218px;
+  height: auto;
+  rotate: -9deg;
+  color: light-dark(var(--carbon), var(--powder));
+  opacity: 0.72;
+  animation: postmark 0.38s 0.62s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+.postmark .waves {
+  color: var(--carbon);
+}
+.postmark .waves.light {
+  color: var(--platinum);
+}
+@keyframes postmark {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+.lines {
+  display: grid;
+  margin-top: 8px;
+}
+.lines span {
+  padding: 10px 0 7px;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
+  line-height: 1.4;
 }
-.writeup .back:hover {
-  color: var(--ink);
-}
-.writeup header {
-  display: flex;
+.address .plinks {
   flex-direction: column;
+}
+/* A picture side has the white border of a printed card. */
+.picture {
+  padding: clamp(10px, 1.4vw, 18px);
+}
+.picture img {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.picture .scene {
+  height: 420px;
+}
+.neighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
-.writeup .top {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  color: var(--mute);
-  font-size: 14px;
+.neighbors a {
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: var(--card);
 }
-.writeup .tag {
-  color: var(--acc);
+.neighbors a:last-child {
+  flex-direction: row-reverse;
+  text-align: right;
 }
-.writeup h1 {
-  font-size: clamp(30px, 4vw, 44px);
+.neighbors a:hover {
+  background: var(--soft);
 }
-.writeup .lede {
-  margin: 0;
+.neighbors .stamp {
+  flex: none;
+  width: 56px;
 }
-.writeup .cover {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: var(--radius-sm);
+@media (max-width: 1180px) {
+  article.postcard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 290px);
+  }
 }
+/* Narrow: the stamp keeps the top right corner and the address goes under the message. */
+@media (max-width: 720px) {
+  article.postcard {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .address {
+    display: contents;
+  }
+  .address > * {
+    margin-inline: clamp(24px, 3.4vw, 48px);
+  }
+  .franking {
+    order: -1;
+    width: 120px;
+  }
+  .postmark {
+    width: 180px;
+  }
+  .message {
+    min-height: 0;
+  }
+  .neighbors a {
+    padding: 14px;
+    gap: 12px;
+  }
+  .neighbors .stamp {
+    width: 44px;
+  }
+}
+
+/* The picked stamp travels from the deck to its postcard as the page changes (and back).
+   Page transitions are switched on in layouts/Base.astro. */
+::view-transition-group(stamp) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(root) {
+  animation-duration: 0.18s;
+}
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+.side {
+  view-transition-name: side; /* stays still while the rest of the page changes */
+}
+
+/* ---- Write-up text ---------------------------------------------------------------------- */
 .prose {
   font-size: 18px;
   line-height: 1.7;
@@ -907,21 +1134,6 @@ main {
   border-top: 1px solid var(--line);
   margin: 2em 0;
 }
-.writeup .pending {
-  color: var(--mute);
-  font-size: 15px;
-}
-/* Clickable cards lift slightly on hover */
-.proj.has-page img {
-  transition:
-    transform 0.4s var(--ease),
-    opacity 0.4s var(--ease);
-}
-.proj.has-page:hover img {
-  transform: scale(1.01);
-  opacity: 0.92;
-}
-
 /* ---- 3D scenes (src/scenes/) ------------------------------------------------------------ */
 .band {
   container-type: inline-size;
@@ -972,9 +1184,6 @@ main {
 }
 .scene-band .scene {
   height: clamp(300px, 34vw, 440px);
-}
-.writeup .scene {
-  height: 420px;
 }
 .nogl {
   color: var(--mute);

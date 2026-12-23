@@ -3,6 +3,7 @@ title: Live or Die with Your Best Friend
 category: Fun
 context: UCSB CS 148 team game · Winter 2024
 order: 10
+stamp: { name: Live or Die, value: 2P }
 tech: [Unity, C#, NavMeshPlus]
 links:
   - { label: View code on GitHub, url: "https://github.com/ucsb-cs148-w24/project-pj09-liveordie" }

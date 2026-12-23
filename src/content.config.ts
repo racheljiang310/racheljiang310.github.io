@@ -9,7 +9,7 @@ const link = z.object({ label: z.string(), url: z.string().url() });
 const image = z.object({ src: z.string(), alt: z.string() });
 const scene = z.enum(sceneNames);
 
-/** Projects: shown as cards in "Projects", filterable by category. */
+/** Projects: shown as stamps in "Projects", filterable by category. */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -23,7 +23,9 @@ const projects = defineCollection({
     tech: z.array(z.string()).default([]),
     links: z.array(link).default([]),
     image: image.optional(),
-    /** Optional monospace art shown on the card, used by the ORCAduino card. */
+    /** Lettering on the project's stamp: a short name (up to about 16 letters; default: the title) and a "price". */
+    stamp: z.object({ name: z.string().optional(), value: z.string().max(9).optional() }).optional(),
+    /** Optional monospace art shown on the postcard, used by ORCAduino. */
     ascii: z.string().optional(),
     /** Optional 3D scene at the top of the project's own page. */
     scene: scene.optional(),
@@ -44,7 +46,7 @@ const writeups = defineCollection({
   schema: z.object({
     /** Optional line under the title, e.g. "How we got sub-2 µm alignment for $3,000". */
     subtitle: z.string().optional(),
-    /** Set true to hide the page (the card stops linking to it) without deleting it. */
+    /** Set true to hide the write-up without deleting it. The postcard then shows the summary. */
     draft: z.boolean().default(false),
   }),
 });

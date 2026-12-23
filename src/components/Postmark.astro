@@ -1,0 +1,24 @@
+---
+// The round ink cancellation that lands on a postcard's stamp.
+interface Props {
+  /** Middle line, e.g. a year. */
+  mark: string;
+  /** Lighter ink for the lines that cross a very dark stamp. */
+  onDark?: boolean;
+}
+const { mark, onDark = false } = Astro.props;
+---
+<svg class="postmark" viewBox="0 0 230 120" aria-hidden="true">
+  <defs><path id="postmark-ring" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"></path></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <circle cx="60" cy="60" r="55"></circle>
+    <circle cx="60" cy="60" r="34"></circle>
+  </g>
+  <g class={onDark ? 'waves light' : 'waves'} fill="none" stroke="currentColor" stroke-width="1.4">
+    {[0, 1, 2, 3, 4].map((i) => <path d={`M${[112, 116, 117, 116, 112][i]} ${34 + i * 13}q13 -7 26 0t26 0t26 0t26 0`} />)}
+  </g>
+  <g fill="currentColor" font-family="Outfit, sans-serif">
+    <text font-size="10.5" letter-spacing="2.4"><textPath href="#postmark-ring" textLength="250">RACHEL JIANG · PORTFOLIO ·</textPath></text>
+    <text x="60" y="65" font-size="14" letter-spacing="1" text-anchor="middle">{mark}</text>
+  </g>
+</svg>

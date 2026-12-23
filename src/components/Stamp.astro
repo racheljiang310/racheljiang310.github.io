@@ -1,0 +1,10 @@
+---
+// A project's postage stamp. Its picture comes from src/stamps/art.ts.
+import type { CollectionEntry } from 'astro:content';
+import { stampInfo } from '../lib/projects';
+import { stampSvg } from '../stamps/stamp';
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+---
+<span class="stamp" set:html={stampSvg(stampInfo(Astro.props.project))} />
