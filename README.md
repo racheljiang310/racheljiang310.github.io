@@ -18,7 +18,7 @@ npm run build     # production build into dist/ (CI runs this too)
 ```
 src/
   pages/index.astro         the page: which sections appear, in what order
-  components/               reusable pieces (Sidebar, ThemeToggle, Deck, Piece, Postmark, JobRow, Section, ...)
+  components/               reusable pieces (Sidebar, ThemeToggle, Postcard, Piece, Postmark, JobRow, Section, ...)
   content/
     projects/*.md           one file per project: a stamp in the deck, and its postcard page
     experience/*.md         one file per job           (Experience timeline)
@@ -76,10 +76,11 @@ A new project gets a plain sun-over-water stamp. To give it its own picture, add
 project's file to `ART` in `src/stamps/art.ts`: a background color, a lettering color and some SVG shapes.
 The same drawing is used in the 3D deck, the list and the postcard.
 
-Papers work the same way: their postcards are drawn in `src/stamps/postcard.ts`, and `card:` in the paper's
-file sets the lettering.
+The deck itself is `src/scenes/StampDeck.jsx`; without 3D graphics the page shows the front stamp flat.
 
-Both decks are `src/scenes/Deck.jsx`; without 3D graphics the page shows the front piece flat.
+Papers are large postcards (`src/components/Postcard.astro`) with a live 3D scene as the picture. In the paper's
+file, `scene:` picks the scene and `card:` sets the lettering. Colors and the small version used in lists are in
+`src/stamps/postcard.ts`.
 
 ## Give a project its own page
 
@@ -126,11 +127,11 @@ To add a new kind of section, make a component in `src/components/` that wraps y
 
 ## 3D scenes
 
-Six interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
-Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip` and `memory`.
+Seven interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
+Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip`, `memory` and `spikes`.
 
-- **On a job or project:** add `scene: satellites` (any name above) to its file in `src/content/`, or delete
-  that line to remove it. On a project it shows on the project's own page.
+- **On a job, project or paper:** add `scene: satellites` (any name above) to its file in `src/content/`, or delete
+  that line to remove it. On a project it shows on the project's own page; on a paper it is the picture on its postcard.
 - **Beside a section heading:** `<Section ... scene="booster">`.
 - **Anywhere else:** `<Scene name="chip" />` from `src/components/Scene.astro`.
 - **The word on the memory board:** `word="HELLO"` (and the shorter phone version, `HI`) at the bottom of

@@ -1,5 +1,5 @@
 // A printed piece of paper (a stamp or a postcard). The same piece is drawn as SVG on the page and as a
-// texture for the 3D decks (scenes/Deck.jsx), so the two always match.
+// texture for the 3D stamp deck (scenes/StampDeck.jsx), so the two always match.
 export const PAPER = '#fbfcfb';
 
 export interface Letters {

@@ -7,6 +7,7 @@ import Sidebar from '../../components/Sidebar.astro';
 import ComparisonBars from '../../components/ComparisonBars.astro';
 import Contact from '../../components/Contact.astro';
 import Piece from '../../components/Piece.astro';
+import Postcard from '../../components/Postcard.astro';
 import Postmark from '../../components/Postmark.astro';
 import { cardInfo, getPapers, paperUrl } from '../../lib/research';
 
@@ -29,7 +30,15 @@ const mark = d.lab.match(/\b20\d\d\b/)?.[0] ?? 'PAPER';
     <a class="back" href="/#research">← All postcards</a>
     <article class="postcard paper">
       <header class="front">
-        <div class="landed"><Piece kind="postcard" info={cardInfo(paper)} /></div>
+        <div class="landed"><Postcard paper={paper} /></div>
+        <script is:inline>
+          // Show the still taken when the postcard was picked, until the live scene is running.
+          {
+            const card = document.querySelector('.landed .card');
+            const still = sessionStorage.getItem(`still:${card.dataset.id}`);
+            if (still) card.querySelector('.scene')?.style.setProperty('background-image', `url(${still})`);
+          }
+        </script>
         <div class="headline">
           <h1>{d.title}</h1>
           <p class="lede">{d.highlight.value} {d.highlight.label}</p>
@@ -61,4 +70,12 @@ const mark = d.lab.match(/\b20\d\d\b/)?.[0] ?? 'PAPER';
 
 <script>
   import '../../stamps/neighbors';
+  // Going back: hand the scene's latest frame to the deck.
+  addEventListener('pagehide', () => {
+    const card = document.querySelector<HTMLElement>('.landed .card')!;
+    const still = card.querySelector<HTMLElement & { still?: () => string }>('.stage')?.still?.();
+    try {
+      if (still) sessionStorage.setItem(`still:${card.dataset.id}`, still);
+    } catch {}
+  });
 </script>

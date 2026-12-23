@@ -78,6 +78,8 @@ const research = defineCollection({
     highlight: z.object({ value: z.string(), label: z.string() }),
     /** Lettering on the paper's postcard: a short name, and a few words under the headline number. */
     card: z.object({ name: z.string(), caption: z.string() }).optional(),
+    /** 3D scene that is the picture on the paper's postcard. */
+    scene: scene.optional(),
     image: image.optional(),
     links: z.array(link).default([]),
     note: z.string().optional(),

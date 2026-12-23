@@ -1,0 +1,23 @@
+---
+// A paper's postcard, full size, with a live 3D scene as its picture. Used in the Research deck and on the paper's page.
+// Colors come from src/stamps/postcard.ts; the scene is the `scene:` line in the paper's file.
+import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
+import { cardInfo } from '../lib/research';
+import { cardArt } from '../stamps/postcard';
+interface Props {
+  paper: CollectionEntry<'research'>;
+  /** Place in the deck: 0 is the front. Cards behind the front can't be interacted with, and their scene rests. */
+  depth?: number;
+}
+const { paper, depth = 0 } = Astro.props;
+const { id, name, value, caption } = cardInfo(paper);
+const { field, ink } = cardArt(id);
+---
+<div class="card" data-id={id} style={`--field:${field};--ink-on:${ink};--d:${depth}`} inert={depth > 0}>
+  <div class="card-art" data-look={paper.data.scene}>
+    {paper.data.scene && <Scene name={paper.data.scene} />}
+    <p class="card-value">{value}<small>{caption}</small></p>
+    <p class="card-name">{name}</p>
+  </div>
+</div>

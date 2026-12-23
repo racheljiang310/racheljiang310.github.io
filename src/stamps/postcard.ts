@@ -1,4 +1,5 @@
-// The picture side of a paper's postcard. Pictures are keyed by the paper's file name in src/content/research/.
+// A paper's postcard: its colors, and the small flat picture used in lists. (The large postcard shows a live scene:
+// components/Postcard.astro.) Pictures are keyed by the paper's file name in src/content/research/.
 // Coordinates: the card is 420 x 280, the printed area runs from 14,14 to 406,266. Keep the top left clear
 // for the headline number and the bottom left for the name. Papers without a picture get FALLBACK_CARD.
 import { C, box, dot, line, range, type Art } from './art';
@@ -47,7 +48,7 @@ const tiles =
   box(242, 46, 80, 14, C.carbon, 2) + box(255, 62, 54, 20, C.carbon, 2) + box(264, 84, 36, 14, C.carbon, 2) +
   line('M172 128v14M165 135h14M392 128v14M385 135h14', C.platinum);
 
-export const FALLBACK_CARD: Art = {
+const FALLBACK_CARD: Art = {
   field: C.powder,
   ink: C.carbon,
   draw: dot(300, 122, 54, C.platinum) + range(5).map((i) => line(`M${214 + i * 10} ${196 + i * 11}H${386 - i * 10}`, C.platinum, 1.8)).join(''),
@@ -57,8 +58,10 @@ const CARDS: Record<string, Art> = {
   'hacker-fab-stepper': { field: C.steel, ink: '#ffffff', draw: tiles },
 };
 
+export const cardArt = (id: string) => CARDS[id] ?? FALLBACK_CARD;
+
 export function cardPiece({ id, name, value, caption = '' }: CardInfo): Piece {
-  const art = CARDS[id] ?? FALLBACK_CARD;
+  const art = cardArt(id);
   return {
     w: 420,
     h: 280,

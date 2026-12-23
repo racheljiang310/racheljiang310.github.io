@@ -1,37 +1,143 @@
 ---
-// The projects as a deck of stamps. Picking one opens the project's postcard page.
+// The projects as a deck of stamps, with a plain list of the same projects underneath.
+// The 3D deck is src/scenes/StampDeck.jsx; picking a stamp opens the project's postcard page.
 import Section from './Section.astro';
-import Deck from './Deck.astro';
+import Piece from './Piece.astro';
+import StampDeck from '../scenes/StampDeck.jsx';
 import { getProjects, projectUrl, stampInfo } from '../lib/projects';
 
 const projects = await getProjects();
+const first = projects[0];
 // One filter chip per category, in the order categories first appear.
 const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
-const items = projects.map((p) => ({
-  info: stampInfo(p),
-  href: projectUrl(p.id),
-  title: p.data.title,
-  note: p.data.context,
-  category: p.data.category,
-}));
 ---
 <Section id="projects" title="Projects" lede="Things I've built from the transistor up to the file system, for work, research and fun. Pick a stamp to read its postcard.">
   <div class="chips" role="group" aria-label="Filter projects">
     {categories.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
   </div>
-  <Deck name="projects" kind="stamp" items={items} />
+
+  <div class="deck">
+    <div class="deck-stage">
+      <StampDeck client:visible={{ rootMargin: '300px' }} items={projects.map(stampInfo)} />
+      {/* The front stamp as a flat picture: shown until the 3D deck is ready, and as it flies to its postcard. */}
+      <div class="deck-front"><Piece kind="stamp" info={stampInfo(first)} /></div>
+    </div>
+    <div class="deck-bar">
+      <button type="button" class="deck-step" data-step="-1" aria-label="Previous stamp">←</button>
+      <div class="deck-now" aria-live="polite">
+        <a class="deck-title" href={projectUrl(first.id)}>{first.data.title}</a>
+        <span class="deck-context">{first.data.context}</span>
+      </div>
+      <button type="button" class="deck-step" data-step="1" aria-label="Next stamp">→</button>
+    </div>
+  </div>
+
+  <ul class="deck-list">
+    {projects.map((p) => (
+      <li data-id={p.id} data-category={p.data.category}>
+        <a href={projectUrl(p.id)}>
+          <Piece kind="stamp" info={stampInfo(p)} />
+          <span><b>{p.data.title}</b><small>{p.data.context}</small></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <script is:inline>
+    // Coming back from a postcard: put its stamp at the front before the page first paints.
+    (() => {
+      const id = document.referrer.startsWith(location.origin) && document.referrer.match(/\/projects\/([^/]+)\/?$/)?.[1];
+      const from = id && document.querySelector(`#projects .deck-list [data-id="${CSS.escape(id)}"] .piece`);
+      if (!from) return;
+      const front = document.querySelector('#projects .deck-front');
+      front.dataset.id = id;
+      front.replaceChildren(from.cloneNode(true));
+    })();
+  </script>
 </Section>
 
 <script>
-  import { wireDeck } from '../stamps/wire';
-  const { filter } = wireDeck('projects');
+  import { deck } from '../stamps/deck';
+
+  const root = document.querySelector<HTMLElement>('#projects')!;
+  const stage = root.querySelector<HTMLElement>('.deck-stage')!;
+  const flat = root.querySelector<HTMLElement>('.deck-front')!;
+  const title = root.querySelector<HTMLAnchorElement>('.deck-title')!;
+  const context = root.querySelector<HTMLElement>('.deck-context')!;
+  const rows = new Map([...root.querySelectorAll<HTMLElement>('.deck-list li')].map((li) => [li.dataset.id!, li]));
+  const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const link = (id: string) => rows.get(id)!.querySelector('a')!;
+
+  // Keep the caption, the flat stamp and the list in step with the deck.
+  deck.listen(() => {
+    const id = deck.opening ?? deck.hover ?? deck.front;
+    if (title.href !== link(id).href) {
+      title.href = link(id).href;
+      title.textContent = link(id).querySelector('b')!.textContent;
+      context.textContent = link(id).querySelector('small')!.textContent;
+    }
+    const top = deck.opening ?? deck.front;
+    if (flat.dataset.id !== top) {
+      flat.dataset.id = top;
+      flat.replaceChildren(link(top).querySelector('.piece')!.cloneNode(true));
+    }
+    rows.forEach((li, key) => li.classList.toggle('now', key === id));
+    stage.classList.toggle('ready', deck.ready);
+  });
+
+  const inView = () => {
+    const r = stage.getBoundingClientRect();
+    return r.top > -r.height * 0.3 && r.bottom < innerHeight + r.height * 0.3;
+  };
+  deck.open = (id) => {
+    if (deck.opening) return;
+    const url = link(id).href;
+    const wait = deck.ready && !calm && inView() ? 380 : 0;
+    deck.set({ opening: id, hover: null });
+    // The 3D stamp comes forward and lies flat, the flat stamp takes its place, then the page changes.
+    setTimeout(() => {
+      stage.classList.add('leaving');
+      if (!wait) return void (location.href = url);
+      setTimeout(() => deck.set({ handed: true }), 90);
+      setTimeout(() => (location.href = url), 140);
+    }, wait);
+  };
+  // Returning with the browser's back button can bring this page back exactly as it was left.
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    deck.set({ front: deck.opening ?? deck.front, opening: null, handed: false, hover: null });
+    setTimeout(() => stage.classList.remove('leaving'), 650);
+  });
+
+  root.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('.deck-list a, .deck-title');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = [...rows.keys()].find((key) => link(key).href === a.href);
+    if (!id) return;
+    e.preventDefault();
+    deck.open(id);
+  });
+  rows.forEach((li, id) => {
+    const show = () => !deck.opening && deck.set({ front: id, hover: null });
+    li.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && show());
+    li.addEventListener('focusin', show);
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => deck.step(Number(b.dataset.step))));
+  root.querySelector('.deck')!.addEventListener('keydown', (e) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[(e as KeyboardEvent).key];
+    if (by) deck.step(by);
+  });
+
   // Keep only the stamps whose category matches the pressed chip.
-  const chips = document.querySelectorAll<HTMLButtonElement>('#projects [data-filter]');
   chips.forEach((chip) =>
     chip.addEventListener('click', () => {
       const f = chip.dataset.filter;
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      filter((li) => f === 'All' || li.dataset.category === f);
+      rows.forEach((li) => (li.hidden = f !== 'All' && li.dataset.category !== f));
+      const ids = [...rows.keys()].filter((id) => !rows.get(id)!.hidden);
+      deck.set({ ids, front: ids.includes(deck.front) ? deck.front : ids[0], hover: null });
     }),
   );
+
+  deck.set({ ids: [...rows.keys()], front: flat.dataset.id ?? [...rows.keys()][0] });
 </script>

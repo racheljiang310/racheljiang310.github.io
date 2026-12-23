@@ -3,6 +3,7 @@ title: "NeuTNN-RFIC: Neuromorphic Processor for RF Interference Classification"
 status: In review, ICASSP 2026
 lab: With Aidan Sawyer and John Paul Shen · CMU NeuroAI Computer Architecture Lab · Jan 2026 to present
 order: 1
+scene: spikes
 card: { name: NeuTNN-RFIC, caption: multiplications }
 highlight:
   value: "0"
