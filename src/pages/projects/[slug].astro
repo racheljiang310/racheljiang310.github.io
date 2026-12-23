@@ -9,9 +9,9 @@ import Sidebar from '../../components/Sidebar.astro';
 import Contact from '../../components/Contact.astro';
 import Postmark from '../../components/Postmark.astro';
 import Scene from '../../components/Scene.astro';
-import Stamp from '../../components/Stamp.astro';
+import Piece from '../../components/Piece.astro';
 import { ART, C } from '../../stamps/art';
-import { getProjectPages, projectUrl } from '../../lib/projects';
+import { getProjectPages, projectUrl, stampInfo } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const pages = await getProjectPages();
@@ -48,7 +48,7 @@ const mark = d.context.match(/\b20\d\d\b/)?.[0] ?? d.category.toUpperCase();
         {!writeup && <p class="pending">A longer write-up is coming soon.</p>}
       </div>
       <div class="address">
-        <div class="franking"><Stamp project={project} /><Postmark mark={mark} onDark={ART[project.id]?.field === C.carbon} /></div>
+        <div class="franking landed"><Piece kind="stamp" info={stampInfo(project)} /><Postmark mark={mark} onDark={ART[project.id]?.field === C.carbon} /></div>
         <div class="lines">
           {[...d.context.split(' · '), d.category].map((l) => <span>{l}</span>)}
         </div>
@@ -62,7 +62,7 @@ const mark = d.context.match(/\b20\d\d\b/)?.[0] ?? d.category.toUpperCase();
     <nav class="neighbors" aria-label="More projects">
       {neighbors.map(({ label, to }) => (
         <a href={projectUrl(to.id)}>
-          <Stamp project={to} />
+          <Piece kind="stamp" info={stampInfo(to)} />
           <span><small>{label}</small><b>{to.data.title}</b></span>
         </a>
       ))}
@@ -72,16 +72,5 @@ const mark = d.context.match(/\b20\d\d\b/)?.[0] ?? d.category.toUpperCase();
 </Base>
 
 <script>
-  // Moving to a neighbor: its small stamp is the one that flies to the next postcard.
-  document.querySelectorAll<HTMLAnchorElement>('.neighbors a').forEach((a) =>
-    a.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      document.querySelector<HTMLElement>('.franking .stamp')!.style.viewTransitionName = 'none';
-      a.querySelector<HTMLElement>('.stamp')!.style.viewTransitionName = 'stamp';
-    }),
-  );
-  // If the browser restores this page later, hand the name back to the postcard's own stamp.
-  addEventListener('pageshow', (e) => {
-    if (e.persisted) document.querySelectorAll<HTMLElement>('.stamp').forEach((s) => (s.style.viewTransitionName = ''));
-  });
+  import '../../stamps/neighbors';
 </script>

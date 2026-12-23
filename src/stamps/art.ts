@@ -13,11 +13,11 @@ export interface Art {
   draw: string;
 }
 
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const line = (d: string, stroke: string, w = 1.5, extra = '') =>
+export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+export const line = (d: string, stroke: string, w = 1.5, extra = '') =>
   `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-const dot = (x: number, y: number, r: number, fill: string, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
-const box = (x: number, y: number, w: number, h: number, fill: string, r = 0, extra = '') =>
+export const dot = (x: number, y: number, r: number, fill: string, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
+export const box = (x: number, y: number, w: number, h: number, fill: string, r = 0, extra = '') =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
 
 // Wafer on its stage, seen at an angle, with one die being exposed from above.

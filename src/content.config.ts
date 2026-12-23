@@ -65,7 +65,7 @@ const experience = defineCollection({
   }),
 });
 
-/** Papers in the "Research" section. */
+/** Papers: shown as postcards in "Research", each with its own page at /research/<file name>. */
 const research = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
   schema: z.object({
@@ -76,6 +76,8 @@ const research = defineCollection({
     order: z.number(),
     /** Big headline number, e.g. { value: "$3,000", label: "stepper with ..." } */
     highlight: z.object({ value: z.string(), label: z.string() }),
+    /** Lettering on the paper's postcard: a short name, and a few words under the headline number. */
+    card: z.object({ name: z.string(), caption: z.string() }).optional(),
     image: image.optional(),
     links: z.array(link).default([]),
     note: z.string().optional(),

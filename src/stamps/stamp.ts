@@ -1,10 +1,9 @@
-// Builds a stamp: perforated paper, picture and lettering. The same stamp is drawn as SVG on the page
-// (Stamp.astro) and as a texture for the 3D deck (scenes/StampDeck.jsx), so the two always match.
+// A project's stamp: perforated paper, picture and lettering.
 import { ART, FALLBACK } from './art';
+import { PAPER, type Piece } from './piece';
 
-export const W = 240;
-export const H = 300;
-const PAPER = '#fbfcfb';
+const W = 240;
+const H = 300;
 
 export interface StampInfo {
   /** The project's file name. */
@@ -16,7 +15,7 @@ export interface StampInfo {
 }
 
 /** Outline with a row of round notches along every side. */
-export const OUTLINE = (() => {
+const OUTLINE = (() => {
   const r = 4.3;
   const step = 15;
   const side = (n: number, at: (v: number) => string, dir: 1 | -1) =>
@@ -31,53 +30,17 @@ export const OUTLINE = (() => {
   );
 })();
 
-const lettering = ({ name, value }: StampInfo) =>
-  [
-    { text: value ?? '', x: 27, y: 49, size: 25, weight: 300, track: 0.02, end: false },
-    { text: 'RACHEL JIANG', x: 213, y: 40, size: 7.5, weight: 400, track: 0.16, end: true },
-    { text: name.toUpperCase(), x: 27, y: 271, size: 13, weight: 400, track: 0.1, end: false },
-  ].filter((l) => l.text);
-
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-export function stampSvg(info: StampInfo, letters = true) {
-  const art = ART[info.id] ?? FALLBACK;
-  const text = lettering(info)
-    .map(
-      (l) =>
-        // Letter spacing also trails the last letter, so right-aligned text is nudged back by one space.
-        `<text x="${l.x + (l.end ? l.size * l.track : 0)}" y="${l.y}" font-size="${l.size}" font-weight="${l.weight}" letter-spacing="${(l.size * l.track).toFixed(2)}"${l.end ? ' text-anchor="end"' : ''}>${escape(l.text)}</text>`,
-    )
-    .join('');
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
-    `<path d="${OUTLINE}" fill="${PAPER}"/><rect x="14" y="14" width="212" height="272" fill="${art.field}"/>${art.draw}` +
-    (letters ? `<g fill="${art.ink}" font-family="Outfit, sans-serif">${text}</g>` : '') +
-    `</svg>`
-  );
-}
-
-/** Paints the stamp on a canvas. Lettering is drawn separately because web fonts don't load inside an SVG image. */
-export async function paintStamp(info: StampInfo, width = 640) {
-  const img = new Image();
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(stampSvg(info, false))}`;
-  await Promise.all([img.decode(), document.fonts.load('300 25px Outfit'), document.fonts.load('400 13px Outfit')]);
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = (width * H) / W;
-  const g = canvas.getContext('2d')!;
-  g.drawImage(img, 0, 0, canvas.width, canvas.height);
-  g.scale(width / W, width / W);
-  g.fillStyle = (ART[info.id] ?? FALLBACK).ink;
-  for (const l of lettering(info)) {
-    g.font = `${l.weight} ${l.size}px Outfit, sans-serif`;
-    const gap = l.size * l.track;
-    const widths = [...l.text].map((ch) => g.measureText(ch).width + gap);
-    let x = l.end ? l.x + gap - widths.reduce((a, b) => a + b, 0) : l.x;
-    [...l.text].forEach((ch, i) => {
-      g.fillText(ch, x, l.y);
-      x += widths[i];
-    });
-  }
-  return canvas;
+export function stampPiece({ id, name, value }: StampInfo): Piece {
+  const art = ART[id] ?? FALLBACK;
+  return {
+    w: W,
+    h: H,
+    ink: art.ink,
+    art: `<path d="${OUTLINE}" fill="${PAPER}"/><rect x="14" y="14" width="212" height="272" fill="${art.field}"/>${art.draw}`,
+    letters: [
+      { text: value ?? '', x: 27, y: 49, size: 25, weight: 300, track: 0.02 },
+      { text: 'RACHEL JIANG', x: 213, y: 40, size: 7.5, weight: 400, track: 0.16, end: true },
+      { text: name.toUpperCase(), x: 27, y: 271, size: 13, weight: 400, track: 0.1 },
+    ],
+  };
 }

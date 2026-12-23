@@ -1,14 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
+// The papers as a deck of postcards. Picking one opens the paper's own page.
 import Section from './Section.astro';
-import PaperCard from './PaperCard.astro';
-const papers = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+import Deck from './Deck.astro';
+import { cardInfo, getPapers, paperUrl } from '../lib/research';
+
+const items = (await getPapers()).map((p) => ({
+  info: cardInfo(p),
+  href: paperUrl(p.id),
+  title: p.data.title,
+  note: p.data.status,
+  detail: `${p.data.highlight.value} ${p.data.highlight.label}`,
+}));
 ---
 <Section
   id="research"
   scene="stepper"
   title="Research"
-  lede="Neuromorphic computing for RF signals, and open-source tools for making chips outside a commercial fab."
+  lede="Neuromorphic computing for RF signals, and open-source tools for making chips outside a commercial fab. Pick a postcard to read more."
 >
-  <div class="papers">{papers.map((paper) => <PaperCard paper={paper} />)}</div>
+  <Deck name="research" kind="postcard" items={items} />
 </Section>
+
+<script>
+  import { wireDeck } from '../stamps/wire';
+  wireDeck('research');
+</script>

@@ -403,70 +403,16 @@ main {
   letter-spacing: 0.04em;
   margin-bottom: 10px;
 }
-.job ul,
-.paper ul {
+.job ul {
   margin: 0;
   padding-left: 18px;
   color: var(--mute);
 }
-.job li,
-.paper li {
+.job li {
   margin-bottom: 8px;
 }
 
-/* ---- Research -------------------------------------------------------------------- */
-.papers {
-  display: grid;
-  gap: 56px;
-}
-.paper {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.paper .st {
-  color: var(--acc);
-  font-size: 13.5px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-}
-.paper h3 {
-  font-size: 19px;
-  line-height: 1.25;
-}
-.paper h3 a {
-  text-decoration: none;
-}
-.paper h3 a:hover {
-  text-decoration: underline;
-}
-.paper .lab {
-  color: var(--mute);
-  font-size: 14.5px;
-}
-.shot {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  display: block;
-  border-radius: var(--radius-sm);
-}
-.paper .big {
-  font-family: var(--font-display);
-  font-weight: var(--head-weight);
-  letter-spacing: -0.02em;
-  font-weight: 300;
-  font-size: 40px;
-  line-height: 1;
-}
-.paper .big small {
-  font-family: var(--font-body);
-  font-weight: 400;
-  letter-spacing: 0;
-  font-size: 15px;
-  color: var(--mute);
-  margin-left: 8px;
-}
+/* ---- Comparison bars (research pages) -------------------------------------------------- */
 .cmp {
   display: grid;
   gap: 8px;
@@ -492,13 +438,6 @@ main {
 .cmp .v {
   color: var(--mute);
   font-variant-numeric: tabular-nums;
-}
-.pend {
-  color: var(--mute);
-  font-size: 15px;
-}
-.pend a {
-  color: var(--ink);
 }
 
 /* ---- Projects ----------------------------------------------------------------------- */
@@ -729,12 +668,11 @@ main {
   }
 }
 
-/* ---- Stamps ------------------------------------------------------------------------------ */
-.stamp {
+/* ---- Decks of stamps and postcards ------------------------------------------------------------------------------ */
+.piece {
   display: block;
-  aspect-ratio: 4/5;
 }
-.stamp svg {
+.piece svg {
   display: block;
   width: 100%;
   height: auto;
@@ -753,14 +691,14 @@ main {
 .deck-stage astro-island {
   display: contents;
 }
-/* The flat front stamp. --u is one unit of the 3D deck in pixels: keep these numbers in step with
-   `view` in src/scenes/StampDeck.jsx, where the front stamp is 2 units wide. */
+/* The flat front piece. --u is one unit of the 3D deck in pixels: keep these numbers in step with
+   KINDS in src/scenes/Deck.jsx. */
 .deck-front {
   --u: min(100cqw / 8.9, 100cqh / 3.5);
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(2 * var(--u));
+  width: calc(var(--wide, 2) * var(--u));
   translate: -50% -50%;
   pointer-events: none;
   view-transition-name: stamp;
@@ -769,6 +707,19 @@ main {
 @container (max-aspect-ratio: 17/10) {
   .deck-front {
     --u: min(100cqw / 3.5, 100cqh / 3.5);
+  }
+}
+[data-kind="postcard"] .deck-stage {
+  height: 390px;
+}
+[data-kind="postcard"] .deck-front {
+  --wide: 3.9;
+  --u: min(100cqw / 8.9, 100cqh / 3.4);
+  view-transition-name: postcard;
+}
+@container (max-aspect-ratio: 17/10) {
+  [data-kind="postcard"] .deck-front {
+    --u: min(100cqw / 4.3, 100cqh / 3.4);
   }
 }
 .deck-stage.ready:not(.leaving) .deck-front {
@@ -780,6 +731,10 @@ main {
     height: 370px;
     margin-inline: calc(-1 * clamp(28px, 4.5vw, 64px));
     mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+  [data-kind="postcard"] .deck-stage {
+    height: 290px;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   }
 }
 .deck-bar {
@@ -831,7 +786,7 @@ main {
 .deck-step:active {
   transform: scale(0.94);
 }
-.stamp-list {
+.deck-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -839,7 +794,7 @@ main {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 4px 16px;
 }
-.stamp-list a,
+.deck-list a,
 .neighbors a {
   display: flex;
   align-items: center;
@@ -847,32 +802,43 @@ main {
   text-decoration: none;
   transition: background-color 0.3s var(--ease);
 }
-.stamp-list a {
+.deck-list a {
   margin: 0 -12px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
 }
-.stamp-list a:hover,
-.stamp-list .now a {
+.deck-list a:hover,
+.deck-list .now a {
   background: var(--soft);
 }
-.stamp-list .stamp {
+.deck-list .piece {
   flex: none;
   width: 40px;
 }
-.stamp-list b,
+.deck-list b,
 .neighbors b {
   display: block;
   font-weight: 400;
   font-size: 15.5px;
   line-height: 1.35;
 }
-.stamp-list small,
+.deck-list small,
 .neighbors small {
   display: block;
   color: var(--mute);
   font-size: 13px;
   line-height: 1.45;
+}
+
+/* Papers have long titles, so they get a row each. */
+.deck-list[data-kind="postcard"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.deck-list[data-kind="postcard"] .piece {
+  width: 108px;
+}
+[data-kind="postcard"] .deck-now {
+  flex-basis: 620px;
 }
 
 /* ---- Postcards (/projects/<slug>/) ------------------------------------------------------- */
@@ -886,7 +852,8 @@ main {
 .mail > .back:hover {
   color: var(--ink);
 }
-.postcard {
+.mail > .postcard {
+  overflow: clip; /* the postmark lands from slightly outside */
   container-type: inline-size;
   background: var(--card);
   border-radius: 8px;
@@ -944,7 +911,7 @@ article.postcard {
   align-self: flex-end;
   width: 150px;
 }
-.franking .stamp {
+.franking .piece {
   view-transition-name: stamp;
 }
 /* Inked across the stamp's lower left corner. */
@@ -1015,7 +982,7 @@ article.postcard {
 .neighbors a:hover {
   background: var(--soft);
 }
-.neighbors .stamp {
+.neighbors .piece {
   flex: none;
   width: 56px;
 }
@@ -1051,14 +1018,85 @@ article.postcard {
     padding: 14px;
     gap: 12px;
   }
-  .neighbors .stamp {
+  .neighbors .piece {
     width: 44px;
+  }
+}
+
+/* A paper's page: the picture side and headline on top, the written side below. */
+.paper .front {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.4vw, 48px);
+  align-items: center;
+  padding: 0 clamp(24px, 3.4vw, 48px) clamp(24px, 3.4vw, 48px);
+  margin-bottom: clamp(24px, 3.4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.paper .landed .piece {
+  view-transition-name: postcard;
+}
+.paper h1 {
+  font-size: clamp(20px, 1.9vw, 27px);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+.paper .lede {
+  margin-top: 18px;
+  font-size: 17px;
+}
+.paper .message {
+  min-height: 0;
+}
+.paper .prose {
+  margin-top: 0;
+}
+.paper .cmp {
+  margin-top: 36px;
+}
+.paper .postmark {
+  position: static;
+  align-self: flex-end;
+}
+.paper .postmark .waves {
+  color: inherit;
+}
+.paper .note {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+.neighbors .postcard.piece {
+  width: 96px;
+}
+.neighbors a:only-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  text-align: left;
+}
+@media (max-width: 720px) {
+  .paper .front {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 0;
+  }
+  .paper .note {
+    margin-inline: clamp(24px, 3.4vw, 48px);
+  }
+  /* Name and number on one line, the bar underneath. */
+  .cmp .r {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 14px;
+  }
+  .cmp .r .b {
+    grid-area: 2 / 1 / 3 / 3;
   }
 }
 
 /* The picked stamp travels from the deck to its postcard as the page changes (and back).
    Page transitions are switched on in layouts/Base.astro. */
-::view-transition-group(stamp) {
+::view-transition-group(stamp),
+::view-transition-group(postcard) {
   animation-duration: 0.6s;
   animation-timing-function: var(--ease);
 }

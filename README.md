@@ -18,18 +18,20 @@ npm run build     # production build into dist/ (CI runs this too)
 ```
 src/
   pages/index.astro         the page: which sections appear, in what order
-  components/               reusable pieces (Sidebar, ThemeToggle, Stamp, Postmark, PaperCard, JobRow, Section, ...)
+  components/               reusable pieces (Sidebar, ThemeToggle, Deck, Piece, Postmark, JobRow, Section, ...)
   content/
     projects/*.md           one file per project: a stamp in the deck, and its postcard page
     experience/*.md         one file per job           (Experience timeline)
-    research/*.md           one file per paper         (Research section)
+    research/*.md           one file per paper: a postcard in the deck, and its own page
     writeups/*.md           optional long write-up shown on /projects/<name>/
   pages/projects/[slug].astro  the layout of a project's own page
+  pages/research/[slug].astro  the layout of a paper's own page
   content.config.ts         the "schema": which fields each content file may have, type-checked at build
   data/site.ts              name, links, resume, stats band, education, skills, nav
   data/photos.ts            the Photography gallery list
   scenes/*.jsx              the 3D scenes (React Three Fiber); kit.jsx holds what they share
   stamps/art.ts             the picture on each project's stamp
+  stamps/postcard.ts        the picture on each paper's postcard
   styles/theme.css          THEME: fonts, accent colors, light/dark colors, corner radius
   styles/global.css         layout and component styles, grouped by section
   layouts/Base.astro        <head>
@@ -37,7 +39,7 @@ public/                     files served as-is: images (public/img), resume PDF
 ```
 
 The idea: **components are the classes, content files are the instances.**
-`Stamp.astro` defines how a project's stamp looks once; each file in `src/content/projects/`
+`Piece.astro` defines how a stamp looks once; each file in `src/content/projects/`
 declares one project. `Projects.astro` loads them all with `getProjects()` and deals them into the deck.
 
 ## Add a new project
@@ -74,7 +76,10 @@ A new project gets a plain sun-over-water stamp. To give it its own picture, add
 project's file to `ART` in `src/stamps/art.ts`: a background color, a lettering color and some SVG shapes.
 The same drawing is used in the 3D deck, the list and the postcard.
 
-The deck itself is `src/scenes/StampDeck.jsx`; without 3D graphics the page shows the front stamp flat.
+Papers work the same way: their postcards are drawn in `src/stamps/postcard.ts`, and `card:` in the paper's
+file sets the lettering.
+
+Both decks are `src/scenes/Deck.jsx`; without 3D graphics the page shows the front piece flat.
 
 ## Give a project its own page
 

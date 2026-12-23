@@ -4,6 +4,7 @@ status: arXiv 2510.15082 · co-author
 url: "https://arxiv.org/abs/2510.15082"
 lab: CMU Hacker Fab · Aug 2025 to present
 order: 2
+card: { name: Hacker Fab Stepper, caption: maskless lithography }
 highlight:
   value: "$3,000"
   label: stepper with sub-2-micron optical resolution

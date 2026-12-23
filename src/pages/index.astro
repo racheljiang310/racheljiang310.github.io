@@ -13,7 +13,7 @@ import Contact from '../components/Contact.astro';
 import Scene from '../components/Scene.astro';
 ---
 <Base>
-  {/* Paint once the deck is parsed, so a stamp returning from its postcard has somewhere to land. */}
+  {/* Paint once the decks are parsed, so a stamp or postcard returning from its page has somewhere to land. */}
   <link slot="head" rel="expect" href="#deck-parsed" blocking="render" />
   <Sidebar />
   <main>
@@ -21,6 +21,7 @@ import Scene from '../components/Scene.astro';
     <Experience />
     <Research />
     <Projects />
+    <span id="deck-parsed" hidden></span>
     <Photography />
     <Education />
     <div class="band scene-band"><Scene name="memory" /></div>

@@ -1,0 +1,64 @@
+---
+// One page per paper, at /research/<file name>/, laid out as the two sides of a postcard.
+// Everything comes from src/content/research/<name>.md.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import ComparisonBars from '../../components/ComparisonBars.astro';
+import Contact from '../../components/Contact.astro';
+import Piece from '../../components/Piece.astro';
+import Postmark from '../../components/Postmark.astro';
+import { cardInfo, getPapers, paperUrl } from '../../lib/research';
+
+export async function getStaticPaths() {
+  const papers = await getPapers();
+  return papers.map((paper, i) => ({
+    params: { slug: paper.id },
+    props: { paper, next: papers.length > 1 ? papers[(i + 1) % papers.length] : undefined },
+  }));
+}
+
+const { paper, next } = Astro.props;
+const d = paper.data;
+const { Content } = await render(paper);
+const mark = d.lab.match(/\b20\d\d\b/)?.[0] ?? 'PAPER';
+---
+<Base title={d.title} description={`${d.highlight.value} ${d.highlight.label}`}>
+  <Sidebar />
+  <main class="mail">
+    <a class="back" href="/#research">← All postcards</a>
+    <article class="postcard paper">
+      <header class="front">
+        <div class="landed"><Piece kind="postcard" info={cardInfo(paper)} /></div>
+        <div class="headline">
+          <h1>{d.title}</h1>
+          <p class="lede">{d.highlight.value} {d.highlight.label}</p>
+        </div>
+      </header>
+      <div class="message">
+        <div class="prose"><Content /></div>
+        {d.comparison && <ComparisonBars {...d.comparison} />}
+      </div>
+      <div class="address">
+        <Postmark mark={mark} />
+        <div class="lines">{[d.status, ...d.lab.split(' · ')].map((l) => <span>{l}</span>)}</div>
+        <div class="plinks">{d.links.map((l) => <a class="plink" href={l.url}>{l.label}</a>)}</div>
+        {d.note && <p class="note">{d.note.charAt(0).toUpperCase() + d.note.slice(1)}</p>}
+      </div>
+    </article>
+    {d.image && <div class="postcard picture"><img src={d.image.src} alt={d.image.alt} /></div>}
+    {next && (
+      <nav class="neighbors" aria-label="More research">
+        <a href={paperUrl(next.id)}>
+          <Piece kind="postcard" info={cardInfo(next)} />
+          <span><small>Next</small><b>{next.data.title}</b></span>
+        </a>
+      </nav>
+    )}
+    <Contact />
+  </main>
+</Base>
+
+<script>
+  import '../../stamps/neighbors';
+</script>
