@@ -327,11 +327,14 @@ main {
   gap: 2rem;
 }
 .about-photo {
-  width: 100%;
+  /* Same size and place as the portrait layer in the 3D scene when it is closed. */
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 78%;
+  width: auto;
   aspect-ratio: 4/5;
   object-fit: cover;
-  object-position: 50% 30%;
-  display: block;
   border-radius: var(--radius-sm);
 }
 .about h2 {
@@ -1415,9 +1418,8 @@ article.postcard {
 .stage:active {
   cursor: grabbing;
 }
-/* A heading or photo on the left with a scene on the right, using the panel's full width. */
-.with-scene,
-.about-top {
+/* A heading on the left with a scene on the right, using the panel's full width. */
+.with-scene {
   display: grid;
   grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
   gap: 2rem;
@@ -1430,24 +1432,33 @@ article.postcard {
   mask-image: linear-gradient(transparent, #000 10%);
 }
 .about-top {
-  margin-bottom: 2.25rem;
+  position: relative;
+  margin-bottom: 2rem;
+  margin-inline: calc(var(--band-pad) * -0.5);
 }
 .about-top .scene {
-  height: 100%;
+  height: clamp(20rem, 56cqw, 78svh);
+}
+.about-top:has(.has-photo) .about-photo {
+  opacity: 0;
+}
+.about-top .nogl {
+  display: none;
 }
 .nogl {
   color: var(--mute);
   font-size: 0.875rem;
 }
 @container (max-width: 620px) {
-  .with-scene,
-  .about-top {
+  .with-scene {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
-  .with-scene .scene,
-  .about-top .scene {
+  .with-scene .scene {
     height: 21.25rem;
+  }
+  .about-top .scene {
+    height: 112cqw;
   }
 }
 

@@ -4,7 +4,7 @@ import Button from './Button.astro';
 import Scene from './Scene.astro';
 interface Props {
   seek?: boolean; // show the "Looking for new grad roles" box
-  photo?: boolean; // show the headshot above the text
+  photo?: boolean; // show the headshot (as the top layer of a 3D chip) above the text
 }
 const { seek = true, photo = true } = Astro.props;
 ---
@@ -13,6 +13,7 @@ const { seek = true, photo = true } = Astro.props;
     <div>
       {photo && (
         <div class="about-top">
+          {/* The plain headshot shows until the 3D version is ready, and stays if 3D can't start. */}
           <img class="about-photo" src={site.headshot.src} alt={site.headshot.alt} />
           <Scene name="chip" />
         </div>
