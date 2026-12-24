@@ -1,25 +1,104 @@
 ---
+// Contact links. Hovering a box (or tabbing to it) brings a hand stamp down that leaves an ink mark.
+// Phones have no hover, so there each box is stamped once when it scrolls into view.
+import InkSeal from './InkSeal.astro';
 import { site } from '../data/site';
 const links = [
-  { label: 'Email', text: site.email, href: `mailto:${site.email}` },
-  { label: 'LinkedIn', text: 'in/rachel-r-jiang', href: site.linkedin },
-  { label: 'GitHub', text: 'racheljiang310', href: site.github },
-  { label: 'Resume', text: 'Download PDF', href: site.resume, newTab: true },
-];
+  { icon: 'email', label: 'Email', text: site.email, href: `mailto:${site.email}` },
+  { icon: 'linkedin', label: 'LinkedIn', text: 'in/rachel-r-jiang', href: site.linkedin },
+  { icon: 'github', label: 'GitHub', text: 'racheljiang310', href: site.github },
+  { icon: 'resume', label: 'Resume', text: 'Download PDF', href: site.resume, newTab: true },
+] as const;
 const year = new Date().getFullYear();
 ---
 <footer class="band" id="contact">
   <div class="wrap">
     <h2>Get in Touch</h2>
     <p>I’m looking for new grad roles starting May 2027 or later. Email or LinkedIn is the best way to reach me.</p>
+    {/* Shared by every box: the seal's ring, uneven ink, and the hand stamp itself. */}
+    <svg class="ink-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <path id="seal-ring" d="M50 50m-34.5 0a34.5 34.5 0 1 1 69 0a34.5 34.5 0 1 1 -69 0"></path>
+        <filter id="seal-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="7" result="noise"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.3" result="rough"></feDisplacementMap>
+          <feColorMatrix in="noise" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 7 0 0 -1.6" result="patches"></feColorMatrix>
+          <feComposite in="rough" in2="patches" operator="in"></feComposite>
+        </filter>
+        <g id="seal-frame">
+          <g fill="none" stroke="currentColor">
+            <circle cx="50" cy="50" r="47" stroke-width="2.2"></circle>
+            <circle cx="50" cy="50" r="28.5" stroke-width="1.2"></circle>
+          </g>
+          <text fill="currentColor" font-family="Outfit, sans-serif" font-size="10.5" font-weight="500">
+            <textPath href="#seal-ring" textLength="212">RACHEL JIANG · PITTSBURGH ·</textPath>
+          </text>
+        </g>
+        <symbol id="hand-stamp" viewBox="0 0 94 116">
+          <path class="wood" d="M47 2c14 0 21 9 21 20 0 13-12 17-12 31 0 9 3 16 6 21H32c3-5 6-12 6-21 0-14-12-18-12-31C26 11 33 2 47 2z"></path>
+          <path class="shine" d="M35 13c3-4 7-5 10-5-5 4-7 9-6 15 1 7 4 11 5 18-3-7-11-13-11-21 0-3 1-5 2-7z"></path>
+          <rect class="collar" x="29" y="72" width="36" height="7" rx="2.5"></rect>
+          <path class="wood" d="M13 79h68q7 0 7 7v19H6V86q0-7 7-7z"></path>
+          <path class="shine" d="M14 82h66q4 0 4.5 4h-75q.5-4 4.5-4z"></path>
+          <rect class="rubber" x="3" y="105" width="88" height="10" rx="2.5"></rect>
+        </symbol>
+      </defs>
+    </svg>
     <div class="links">
       {links.map((l) => (
-        <a href={l.href} {...l.newTab ? { target: '_blank', rel: 'noopener' } : {}}>
-          <small>{l.label}</small>
-          <strong>{l.text}</strong>
+        <a href={l.href} {...'newTab' in l ? { target: '_blank', rel: 'noopener' } : {}}>
+          <span class="link-text">
+            <small>{l.label}</small>
+            <strong>{l.text}</strong>
+          </span>
+          <span class="stamp-spot" aria-hidden="true">
+            <span class="ink"><InkSeal icon={l.icon} /></span>
+            <svg class="hand-stamp"><use href="#hand-stamp"></use></svg>
+          </span>
         </a>
       ))}
     </div>
     <p class="fine">© {year} {site.name}</p>
   </div>
 </footer>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const boxes = [...document.querySelectorAll<HTMLElement>('#contact .links a')];
+
+  /** Bring the stamp down. A press already under way finishes first, so quick passes never cut it short. */
+  function press(box: HTMLElement) {
+    box.classList.add('inked');
+    if (calm.matches || box.classList.contains('pressing')) return;
+    box.style.setProperty('--tilt', `${(Math.random() * 22 - 15).toFixed(1)}deg`); // no two presses land alike
+    box.classList.add('pressing');
+  }
+
+  for (const box of boxes) {
+    const lift = () => {
+      if (!box.matches(':hover, :focus-visible')) box.classList.remove('inked');
+    };
+    box.querySelector('.hand-stamp')!.addEventListener('animationend', () => box.classList.remove('pressing'));
+    box.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && press(box));
+    box.addEventListener('focus', () => box.matches(':focus-visible') && !box.classList.contains('inked') && press(box));
+    if (matchMedia('(hover: hover)').matches) {
+      box.addEventListener('pointerleave', lift);
+      box.addEventListener('blur', lift);
+    }
+  }
+
+  if (matchMedia('(hover: none)').matches) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((e) => e.isIntersecting)
+          .forEach((e, i) => {
+            seen.unobserve(e.target);
+            setTimeout(() => press(e.target as HTMLElement), 200 + i * 260);
+          });
+      },
+      { threshold: 0.9 },
+    );
+    boxes.forEach((box) => seen.observe(box));
+  }
+</script>

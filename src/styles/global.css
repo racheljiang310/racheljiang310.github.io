@@ -643,7 +643,12 @@ main {
   }
 }
 .links a {
-  display: block;
+  --mark-size: 5.5rem; /* size of the ink mark */
+  --press: 0.95s; /* one press of the stamp, start to finish */
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 10.5rem;
   padding: 1rem 1.125rem;
   border-radius: var(--radius-sm);
   background: var(--soft);
@@ -652,12 +657,155 @@ main {
     background-color 0.3s var(--ease),
     transform 0.2s var(--ease);
 }
-.links a:hover {
-  background: var(--btn-bg);
-  color: var(--btn-ink);
+.links a.pressing {
+  z-index: 1; /* the stamp comes in from above the box */
+  animation: take-press var(--press);
 }
-.links a:hover small {
-  color: inherit;
+.ink-defs {
+  position: absolute;
+}
+/* A faint ring shows where the stamp goes. */
+.stamp-spot {
+  position: absolute;
+  top: 1rem;
+  right: 1.125rem;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stamp-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--mute);
+  border-radius: inherit;
+  opacity: 0.35;
+  transition: opacity 0.3s var(--ease);
+}
+.inked .stamp-spot::before {
+  opacity: 0;
+}
+.ink {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s 0.25s var(--ease); /* the mark fades after the pointer leaves */
+}
+.inked .ink {
+  opacity: 1;
+  transition: none;
+}
+.pressing .ink {
+  animation: ink-shows var(--press) linear;
+}
+.seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  rotate: var(--tilt, -8deg);
+  color: light-dark(#2f4a54, var(--powder));
+}
+.hand-stamp {
+  position: absolute;
+  left: -4%;
+  bottom: -5%;
+  width: 108%;
+  height: 134%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  visibility: hidden;
+}
+.pressing .hand-stamp {
+  visibility: visible;
+  animation: stamp-press var(--press) linear;
+}
+.hand-stamp,
+#hand-stamp {
+  --wood: light-dark(var(--slate), var(--steel));
+}
+#hand-stamp .wood {
+  fill: var(--wood);
+}
+#hand-stamp .shine {
+  fill: #fff;
+  opacity: 0.2;
+}
+#hand-stamp .collar {
+  fill: var(--powder);
+}
+#hand-stamp .rubber {
+  fill: light-dark(var(--carbon), #0b0f0d);
+}
+/* Down, squash, up. The mark is uncovered from the bottom edge as the stamp rises, so keep the
+   46% and 66% steps of stamp-press and ink-shows together. */
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: translateY(-52%) rotate(7deg);
+    animation-timing-function: ease-out;
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-58%) rotate(5deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  32% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  37% {
+    transform: scale(1.03, 0.94);
+  }
+  46% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(-78%);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-96%) rotate(4deg);
+  }
+}
+@keyframes ink-shows {
+  0%,
+  46% {
+    clip-path: inset(105% -10% -10%);
+    animation-timing-function: ease-in;
+  }
+  66%,
+  100% {
+    clip-path: inset(0% -10% -10%);
+  }
+}
+@keyframes take-press {
+  31% {
+    transform: none;
+  }
+  37% {
+    transform: translateY(0.1875rem) scale(0.985);
+  }
+  56% {
+    transform: none;
+  }
+}
+/* One box per row on phones: the mark sits beside the text. */
+@container (max-width: 439.98px) {
+  .links a {
+    --mark-size: 4.75rem;
+    align-items: center;
+    min-height: 6.75rem;
+    padding-right: calc(var(--mark-size) + 1.5rem);
+  }
+  .stamp-spot {
+    top: calc(50% - var(--mark-size) / 2);
+    right: 1rem;
+  }
 }
 .links small {
   display: block;
@@ -1362,14 +1510,6 @@ article.postcard {
 }
 .about-top .scene {
   height: 100%;
-}
-/* A scene that fills a whole panel. */
-.scene-band {
-  padding: 0;
-  overflow: hidden;
-}
-.scene-band .scene {
-  height: clamp(18rem, 38cqw, 80svh);
 }
 .nogl {
   color: var(--mute);

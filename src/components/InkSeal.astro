@@ -1,0 +1,20 @@
+---
+// A contact box's ink mark: a round seal with one icon in the middle. Contact.astro draws the shared ring once.
+interface Props {
+  icon: 'email' | 'linkedin' | 'github' | 'resume';
+}
+const { icon } = Astro.props;
+---
+<svg class="seal" viewBox="0 0 100 100">
+  <g filter="url(#seal-ink)">
+    <use href="#seal-frame"></use>
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      {icon === 'email' && <path d="M35 40h30v21h-30zM35 41l15 12 15-12"></path>}
+      {icon === 'linkedin' && <path stroke-width="4.4" d="M40 47v15M40 38v.2M49 62v-15M49 54c0-9 12-9 12 0v8"></path>}
+      {icon === 'github' && (
+        <path d="M42 42v16M42 50h8q8 0 8-7M42 38m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M42 62m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M58 39m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path>
+      )}
+      {icon === 'resume' && <path d="M40 35h14l7 7v23h-21zM54 35v7h7M45 50h11M45 57h11"></path>}
+    </g>
+  </g>
+</svg>
