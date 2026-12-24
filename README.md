@@ -134,11 +134,13 @@ Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip`, `spikes
 - **On a job, project or paper:** add `scene: alignment` (any name above) to its file in `src/content/`, or delete
   that line to remove it. On a project it shows on the project's own page; on a paper it is the picture on its postcard.
 - **Beside a section heading:** `<Section ... scene="booster">`.
+- **In About:** `chip` is the headshot (`headshot` in `src/data/site.ts`, a 4:5 photo) as the top layer of a chip. If 3D
+  can't start, the plain photo shows instead. `.about-top` in `global.css` sizes it.
 - **In Education:** the `satellites` globe is placed in `Education.astro`; `.horizon` in `global.css` sizes it.
 - **On the Live or Die page:** `live-or-die` is a small playable version of the game. Its rules are in
   `src/scenes/liveordie/game.js`, and the animated field guide under it is `src/components/FieldGuide.astro`. The sprites
   (`public/img/live-or-die-sprites.png`) are the team's own art from the game's repository, under its MIT licence.
-- **Anywhere else:** `<Scene name="chip" />` from `src/components/Scene.astro`.
+- **Anywhere else:** `<Scene name="booster" />` from `src/components/Scene.astro`.
 
 Scenes load just before they scroll into view and pause off screen. The 3D library is about 330 KB
 compressed and shared by all of them.
