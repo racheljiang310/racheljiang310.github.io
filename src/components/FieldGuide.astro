@@ -1,0 +1,84 @@
+---
+// The Live or Die field guide: who and what is in the game, with its own pixel characters moving.
+// Words follow the team's manual (docs/MANUAL.md in the game's repository). Sprites: src/scenes/liveordie/sprites.js.
+import { DRAGON, SHEET, SPRITES } from '../scenes/liveordie/sprites.js';
+
+type Name = keyof typeof SPRITES;
+interface Entry { name: string; sprite: Name | 'dragon'; text: string; keys?: string[]; motion?: string; pace?: number }
+
+const groups: { title: string; entries: Entry[] }[] = [
+  {
+    title: 'Best friends',
+    entries: [
+      { name: 'Player 1', sprite: 'red', motion: 'hop', pace: 0.6, keys: ['W', 'A', 'S', 'D'], text: 'The corpse in the red robe. Fire shoots straight ahead by itself, at a steady pulse.' },
+      { name: 'Player 2', sprite: 'green', motion: 'hop late', pace: 0.6, keys: ['↑', '←', '↓', '→'], text: 'The corpse in green, on the other end of the rope. If one falls, both are lost.' },
+    ],
+  },
+  {
+    title: 'Enemies',
+    entries: [
+      { name: 'Wolf', sprite: 'wolf', pace: 0.5, text: 'Most of what hunts you. Slow, but they come in packs.' },
+      { name: 'Ghost', sprite: 'ghostBite', motion: 'float', pace: 1.1, text: 'Rarer and easy to put down, but it hits hard and passes through walls.' },
+      { name: 'Dragon', sprite: 'dragon', text: 'The boss. It flies, it breathes fire, it is enormous, and it has a soft spot for the accordion.' },
+    ],
+  },
+  {
+    title: 'Drops',
+    entries: [
+      { name: 'Soul', sprite: 'soul', motion: 'float', pace: 0.9, text: 'Experience. Collect enough and you both grow stronger.' },
+      { name: 'Talisman', sprite: 'talisman', motion: 'float', pace: 0.7, text: 'A mystery: good fortune, or terrible misfortune.' },
+      { name: 'Peach', sprite: 'peach', motion: 'float late', pace: 0.7, text: 'The same gamble in a shinier shape.' },
+      { name: 'Elite orb', sprite: 'orb', motion: 'float', pace: 0.8, text: 'Left behind by elite enemies. Powers up your weapons.' },
+    ],
+  },
+  {
+    title: 'Weapons',
+    entries: [
+      { name: 'Fireball', sprite: 'fire', motion: 'dart', pace: 0.4, text: 'Flies left or right, whichever way you face.' },
+      { name: 'Peach wood sword', sprite: 'sword', motion: 'swing', text: 'Sweeps a full circle around the two of you.' },
+      { name: 'Incense burner', sprite: 'burner', pace: 0.9, text: 'Burns enemies nearby and heals the players.' },
+    ],
+  },
+];
+
+/** CSS that shows one sprite; `--n` frames run side by side. */
+const cut = (name: Name) => {
+  const [x, y, w, h, n] = SPRITES[name];
+  return `--x:${x};--y:${y};--w:${w};--h:${h};--n:${n}`;
+};
+// The dragon's body is cut into strips, and each one bobs a moment after the one before it.
+const STRIP = 5;
+const [bx, by, bw, bh] = SPRITES.dragonBody;
+const strips = Array.from({ length: bw / STRIP }, (_, i) => `--x:${bx + i * STRIP};--y:${by};--w:${STRIP};--h:${bh};--n:1;--left:${DRAGON.body[0] + i * STRIP};--top:${DRAGON.body[1]}`);
+const part = (name: Name, [left, top]: number[]) => `${cut(name)};--left:${left};--top:${top}`;
+const vars = `--sheet:url(${SHEET.src});--sw:${SHEET.w};--sh:${SHEET.h}`;
+---
+<section class="guide" aria-label="Field guide" style={vars}>
+  <h2>Field guide</h2>
+  {groups.map((g) => (
+    <div class="guide-row" data-count={g.entries.length}>
+      <h3>{g.title}</h3>
+      <ul>
+        {g.entries.map((e) => (
+          <li class:list={{ wide: e.sprite === 'dragon' }}>
+            <div class="guide-art" aria-hidden="true">
+              {e.sprite === 'dragon' ? (
+                <span class="dragon" style={`--dw:${DRAGON.w};--dh:${DRAGON.h}`}>
+                  {DRAGON.arms.map((at) => <i class="px" style={`${part('dragonArm', at)};--at:${at[0]}`} />)}
+                  {strips.map((s, i) => <i class="px" style={`${s};--at:${DRAGON.body[0] + i * STRIP}`} />)}
+                  <i class="px jaw" style={`${part('dragonJaw', DRAGON.jaw)};--at:14`} />
+                  <i class="px" style={`${part('dragonHead', DRAGON.head)};--at:14`} />
+                </span>
+              ) : (
+                <span class:list={['move', e.motion]}><i class="px" style={`${cut(e.sprite)};--pace:${e.pace ?? 1}s`} /></span>
+              )}
+            </div>
+            <h4>{e.name}</h4>
+            {e.keys && <p class="guide-keys" aria-label={e.sprite === 'red' ? 'Moves with W A S D' : 'Moves with the arrow keys'}>{e.keys.map((k) => <kbd aria-hidden="true">{k}</kbd>)}</p>}
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
