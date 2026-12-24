@@ -644,7 +644,7 @@ main {
 }
 .links a {
   --mark-size: 5.5rem; /* size of the ink mark */
-  --press: 0.95s; /* one press of the stamp, start to finish */
+  --press: 0.42s; /* how long the ink takes to land */
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -658,7 +658,6 @@ main {
     transform 0.2s var(--ease);
 }
 .links a.pressing {
-  z-index: 1; /* the stamp comes in from above the box */
   animation: take-press var(--press);
 }
 .ink-defs {
@@ -697,7 +696,7 @@ main {
   transition: none;
 }
 .pressing .ink {
-  animation: ink-shows var(--press) linear;
+  animation: ink-lands var(--press) cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 .seal {
   display: block;
@@ -707,91 +706,16 @@ main {
   rotate: var(--tilt, -8deg);
   color: light-dark(#2f4a54, var(--powder));
 }
-.hand-stamp {
-  position: absolute;
-  left: -4%;
-  bottom: -5%;
-  width: 108%;
-  height: 134%;
-  overflow: visible;
-  transform-origin: 50% 100%;
-  visibility: hidden;
-}
-.pressing .hand-stamp {
-  visibility: visible;
-  animation: stamp-press var(--press) linear;
-}
-.hand-stamp,
-#hand-stamp {
-  --wood: light-dark(var(--slate), var(--steel));
-}
-#hand-stamp .wood {
-  fill: var(--wood);
-}
-#hand-stamp .shine {
-  fill: #fff;
-  opacity: 0.2;
-}
-#hand-stamp .collar {
-  fill: var(--powder);
-}
-#hand-stamp .rubber {
-  fill: light-dark(var(--carbon), #0b0f0d);
-}
-/* Down, squash, up. The mark is uncovered from the bottom edge as the stamp rises, so keep the
-   46% and 66% steps of stamp-press and ink-shows together. */
-@keyframes stamp-press {
-  0% {
+/* The ink lands like the postmark on a postcard, and the box gives a little under it. */
+@keyframes ink-lands {
+  from {
     opacity: 0;
-    transform: translateY(-52%) rotate(7deg);
-    animation-timing-function: ease-out;
-  }
-  16% {
-    opacity: 1;
-    transform: translateY(-58%) rotate(5deg);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
-  }
-  32% {
-    transform: none;
-    animation-timing-function: ease-out;
-  }
-  37% {
-    transform: scale(1.03, 0.94);
-  }
-  46% {
-    transform: none;
-    animation-timing-function: ease-in;
-  }
-  66% {
-    opacity: 1;
-    transform: translateY(-78%);
-    animation-timing-function: ease-out;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-96%) rotate(4deg);
-  }
-}
-@keyframes ink-shows {
-  0%,
-  46% {
-    clip-path: inset(105% -10% -10%);
-    animation-timing-function: ease-in;
-  }
-  66%,
-  100% {
-    clip-path: inset(0% -10% -10%);
+    scale: 1.35;
   }
 }
 @keyframes take-press {
-  31% {
-    transform: none;
-  }
-  37% {
-    transform: translateY(0.1875rem) scale(0.985);
-  }
-  56% {
-    transform: none;
+  45% {
+    transform: translateY(0.125rem) scale(0.985);
   }
 }
 /* One box per row on phones: the mark sits beside the text. */

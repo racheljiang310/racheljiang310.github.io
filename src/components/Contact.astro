@@ -1,5 +1,5 @@
 ---
-// Contact links. Hovering a box (or tabbing to it) brings a hand stamp down that leaves an ink mark.
+// Contact links. Hovering a box (or tabbing to it) presses an ink mark onto it.
 // Phones have no hover, so there each box is stamped once when it scrolls into view.
 import InkSeal from './InkSeal.astro';
 import { site } from '../data/site';
@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <h2>Get in Touch</h2>
     <p>I’m looking for new grad roles starting May 2027 or later. Email or LinkedIn is the best way to reach me.</p>
-    {/* Shared by every box: the seal's ring, uneven ink, and the hand stamp itself. */}
+    {/* Shared by every box: the seal's ring and the uneven ink. */}
     <svg class="ink-defs" width="0" height="0" aria-hidden="true">
       <defs>
         <path id="seal-ring" d="M50 50m-34.5 0a34.5 34.5 0 1 1 69 0a34.5 34.5 0 1 1 -69 0"></path>
@@ -34,14 +34,6 @@ const year = new Date().getFullYear();
             <textPath href="#seal-ring" textLength="212">RACHEL JIANG · PITTSBURGH ·</textPath>
           </text>
         </g>
-        <symbol id="hand-stamp" viewBox="0 0 94 116">
-          <path class="wood" d="M47 2c14 0 21 9 21 20 0 13-12 17-12 31 0 9 3 16 6 21H32c3-5 6-12 6-21 0-14-12-18-12-31C26 11 33 2 47 2z"></path>
-          <path class="shine" d="M35 13c3-4 7-5 10-5-5 4-7 9-6 15 1 7 4 11 5 18-3-7-11-13-11-21 0-3 1-5 2-7z"></path>
-          <rect class="collar" x="29" y="72" width="36" height="7" rx="2.5"></rect>
-          <path class="wood" d="M13 79h68q7 0 7 7v19H6V86q0-7 7-7z"></path>
-          <path class="shine" d="M14 82h66q4 0 4.5 4h-75q.5-4 4.5-4z"></path>
-          <rect class="rubber" x="3" y="105" width="88" height="10" rx="2.5"></rect>
-        </symbol>
       </defs>
     </svg>
     <div class="links">
@@ -53,7 +45,6 @@ const year = new Date().getFullYear();
           </span>
           <span class="stamp-spot" aria-hidden="true">
             <span class="ink"><InkSeal icon={l.icon} /></span>
-            <svg class="hand-stamp"><use href="#hand-stamp"></use></svg>
           </span>
         </a>
       ))}
@@ -66,7 +57,7 @@ const year = new Date().getFullYear();
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const boxes = [...document.querySelectorAll<HTMLElement>('#contact .links a')];
 
-  /** Bring the stamp down. A press already under way finishes first, so quick passes never cut it short. */
+  /** Press the ink on. A press already under way finishes first, so quick passes never cut it short. */
   function press(box: HTMLElement) {
     box.classList.add('inked');
     if (calm.matches || box.classList.contains('pressing')) return;
@@ -78,7 +69,7 @@ const year = new Date().getFullYear();
     const lift = () => {
       if (!box.matches(':hover, :focus-visible')) box.classList.remove('inked');
     };
-    box.querySelector('.hand-stamp')!.addEventListener('animationend', () => box.classList.remove('pressing'));
+    box.querySelector('.ink')!.addEventListener('animationend', () => box.classList.remove('pressing'));
     box.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && press(box));
     box.addEventListener('focus', () => box.matches(':focus-visible') && !box.classList.contains('inked') && press(box));
     if (matchMedia('(hover: hover)').matches) {
