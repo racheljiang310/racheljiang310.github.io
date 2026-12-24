@@ -9,6 +9,7 @@ import Sidebar from '../../components/Sidebar.astro';
 import Contact from '../../components/Contact.astro';
 import Postmark from '../../components/Postmark.astro';
 import Scene from '../../components/Scene.astro';
+import FieldGuide from '../../components/FieldGuide.astro';
 import Piece from '../../components/Piece.astro';
 import { ART, C } from '../../stamps/art';
 import { getProjectPages, projectUrl, stampInfo } from '../../lib/projects';
@@ -58,6 +59,7 @@ const mark = d.context.match(/\b20\d\d\b/)?.[0] ?? d.category.toUpperCase();
     </article>
     {/* The picture sides: the project's 3D scene and photo. */}
     {d.scene && <div class="postcard picture"><Scene name={d.scene} /></div>}
+    {d.scene === 'live-or-die' && <div class="postcard"><FieldGuide /></div>}
     {d.image && <div class="postcard picture"><img src={d.image.src} alt={d.image.alt} /></div>}
     <nav class="neighbors" aria-label="More projects">
       {neighbors.map(({ label, to }) => (

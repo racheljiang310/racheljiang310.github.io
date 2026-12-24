@@ -1450,3 +1450,414 @@ article.postcard {
     height: 21.25rem;
   }
 }
+
+/* ---- Live or Die: the playable scene (src/scenes/LiveOrDie.jsx) ---------------------------- */
+.picture .scene[data-scene="live-or-die"] {
+  height: clamp(24rem, 50cqw, 82svh);
+}
+.lod {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  outline: none;
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+.lod:focus-visible {
+  box-shadow: 0 0 0 2px var(--acc);
+}
+.lod .stage {
+  cursor: default;
+}
+/* While playing, a finger leads a corpse instead of scrolling the page. */
+.lod[data-mode="play"] .stage {
+  touch-action: none;
+  cursor: grab;
+}
+.lod p {
+  margin: 0;
+}
+.lod-hud,
+.lod-toast,
+.lod-boss {
+  position: absolute;
+  pointer-events: none;
+}
+.lod-hud {
+  inset: 1rem 1rem auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.lod-life,
+.lod-score,
+.lod-boss,
+.lod-toast,
+.lod-menu {
+  background: light-dark(rgb(255 255 255 / 0.74), rgb(28 35 33 / 0.68));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.lod-life,
+.lod-score,
+.lod-boss {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem 0.625rem;
+  border-radius: 0.75rem;
+}
+.lod-life {
+  width: 11rem;
+}
+.lod-life[data-who="1"] {
+  order: 3;
+  text-align: right;
+}
+.lod-score {
+  order: 2;
+  align-self: start;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: space-between;
+  min-width: 9rem;
+}
+.lod-score strong {
+  font: 500 1.0625rem/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.lod-score i {
+  grid-column: 1 / -1;
+}
+.lod i {
+  display: block;
+  height: 0.3125rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: light-dark(rgb(28 35 33 / 0.12), rgb(238 241 239 / 0.16));
+}
+.lod i b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acc);
+  transition: width 0.25s var(--ease);
+}
+.lod-life[data-who="0"] b {
+  background: light-dark(#a33b45, #d9707a);
+}
+.lod-life[data-who="1"] b {
+  margin-left: auto;
+  background: light-dark(#1f7a55, #57b68c);
+}
+.lod-boss {
+  left: 50%;
+  bottom: 1rem;
+  width: min(20rem, 60%);
+  translate: -50% 0;
+}
+.lod .lod-boss b {
+  background: light-dark(#c8553d, #ff9a6b);
+}
+.lod[data-mode="demo"] .lod-boss,
+.lod[data-mode="paused"] .lod-boss,
+.lod[data-mode="over"] .lod-boss {
+  display: none;
+}
+.lod-toast {
+  top: 5.25rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.4375rem 0.875rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+.lod-toast:empty {
+  display: none;
+}
+.lod-toast[data-on="true"] {
+  opacity: 1;
+}
+.lod-menu {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 1.125rem 0.5rem 0.5rem;
+  border-radius: 2rem;
+}
+.lod-menu p b {
+  font-weight: var(--strong-weight);
+}
+.lod-menu > p:first-child {
+  padding-left: 0.75rem;
+}
+.lod-play {
+  flex: none;
+  padding: 0.5625rem 1.375rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font: 500 0.875rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background 0.25s var(--ease);
+}
+.lod-play:hover {
+  background: var(--btn-hover);
+}
+.lod-how {
+  color: var(--mute);
+  white-space: nowrap;
+}
+.lod-how em {
+  display: inline-block;
+  width: 0.625rem;
+}
+.lod kbd,
+.guide kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.1875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3125rem;
+  background: var(--card);
+  color: var(--ink);
+  font: 500 0.75rem/1 var(--font-body);
+}
+.by-touch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .by-key {
+    display: none;
+  }
+  .by-touch {
+    display: inline;
+  }
+}
+@media (max-width: 720px) {
+  .lod-hud {
+    inset: 0.625rem 0.625rem auto;
+    gap: 0.375rem;
+  }
+  .lod-life,
+  .lod-score {
+    width: auto;
+    min-width: 0;
+    flex: 1;
+    padding: 0.4375rem 0.5625rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+  .lod-menu {
+    width: max-content;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1.25rem;
+    text-align: center;
+  }
+  .lod-menu > p:first-child {
+    padding: 0;
+  }
+  .lod-how {
+    white-space: normal;
+  }
+}
+
+/* The field guide under it (src/components/FieldGuide.astro). --u is the size of one sprite pixel. */
+.guide {
+  --u: 0.1875rem;
+  padding: clamp(1.5rem, 3.4vw, 3rem);
+}
+.guide h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+}
+.guide-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.guide h3 {
+  margin: 0;
+  color: var(--acc);
+  font-size: 0.8125rem;
+}
+.guide ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide li.wide {
+  grid-column: span 2;
+}
+.guide h4 {
+  margin: 0.875rem 0 0.25rem;
+  font: 500 0.9375rem/1.4 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.guide li p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.guide li .guide-keys {
+  margin-bottom: 0.375rem;
+}
+.guide-art {
+  display: grid;
+  place-items: end start;
+  height: 8.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  background: light-dark(#dfe6e6, #4d5d63);
+  overflow: hidden;
+}
+.guide-art > span {
+  justify-self: center;
+  align-self: center;
+}
+.px {
+  display: block;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  background-image: var(--sheet);
+  background-size: calc(var(--sw) * var(--u)) calc(var(--sh) * var(--u));
+  background-position: calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1);
+  image-rendering: pixelated;
+}
+.move {
+  display: block;
+}
+.move .px {
+  animation: px-frames var(--pace, 1s) steps(var(--n)) infinite;
+}
+@keyframes px-frames {
+  to {
+    background-position-x: calc((var(--x) + var(--w) * var(--n)) * var(--u) * -1);
+  }
+}
+.move.hop {
+  animation: px-hop 0.6s infinite;
+}
+.move.float {
+  animation: px-float 2.6s ease-in-out infinite;
+}
+.move.late {
+  animation-delay: -0.3s;
+}
+.move.dart {
+  animation: px-dart 1.5s linear infinite;
+}
+.move.swing {
+  animation: px-swing 2.8s var(--ease) infinite;
+}
+.move.swing .px {
+  --u: 0.0875rem;
+  animation: none;
+}
+@keyframes px-hop {
+  0%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  42% {
+    transform: translateY(-0.5rem);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  84% {
+    transform: scale(1.05, 0.94) translateY(3%);
+  }
+}
+@keyframes px-float {
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+@keyframes px-dart {
+  from {
+    transform: translateX(5rem);
+  }
+  to {
+    transform: translateX(-5rem);
+  }
+}
+@keyframes px-swing {
+  60%,
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+.dragon {
+  --u: 0.14rem;
+  position: relative;
+  width: calc(var(--dw) * var(--u));
+  height: calc(var(--dh) * var(--u));
+}
+.dragon .px {
+  position: absolute;
+  /* A hair wider than cut, so no seam shows between strips. */
+  width: calc(var(--w) * var(--u) + 0.6px);
+  left: calc(var(--left) * var(--u));
+  top: calc(var(--top) * var(--u));
+  animation: px-wave 0.9s calc(var(--at) * 0.011s - 3s) ease-in-out infinite alternate;
+}
+.dragon .jaw {
+  animation-name: px-wave, px-jaw;
+  animation-duration: 0.9s, 1.3s;
+}
+@keyframes px-wave {
+  from {
+    transform: translateY(-0.4rem);
+  }
+  to {
+    transform: translateY(0.4rem);
+  }
+}
+@keyframes px-jaw {
+  60% {
+    translate: 0 0.35rem;
+  }
+}
+@media (max-width: 1180px) {
+  .guide-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .guide ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+  .guide-art {
+    height: 7.5rem;
+    padding: 0.75rem;
+  }
+  .dragon {
+    --u: 0.115rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-art * {
+    animation: none !important;
+  }
+}

@@ -128,13 +128,16 @@ To add a new kind of section, make a component in `src/components/` that wraps y
 
 ## 3D scenes
 
-Six interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
-Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip` and `spikes`.
+Seven interactive scenes are built with [React Three Fiber](https://r3f.docs.pmnd.rs) in `src/scenes/`.
+Their names are `booster`, `satellites`, `stepper`, `alignment`, `chip`, `spikes` and `live-or-die`.
 
 - **On a job, project or paper:** add `scene: alignment` (any name above) to its file in `src/content/`, or delete
   that line to remove it. On a project it shows on the project's own page; on a paper it is the picture on its postcard.
 - **Beside a section heading:** `<Section ... scene="booster">`.
 - **In Education:** the `satellites` globe is placed in `Education.astro`; `.horizon` in `global.css` sizes it.
+- **On the Live or Die page:** `live-or-die` is a small playable version of the game. Its rules are in
+  `src/scenes/liveordie/game.js`, and the animated field guide under it is `src/components/FieldGuide.astro`. The sprites
+  (`public/img/live-or-die-sprites.png`) are the team's own art from the game's repository, under its MIT licence.
 - **Anywhere else:** `<Scene name="chip" />` from `src/components/Scene.astro`.
 
 Scenes load just before they scroll into view and pause off screen. The 3D library is about 330 KB
