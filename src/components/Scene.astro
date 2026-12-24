@@ -5,7 +5,6 @@ import Booster from '../scenes/Booster.jsx';
 import Chip from '../scenes/Chip.jsx';
 import Constellation from '../scenes/Constellation.jsx';
 import Layers from '../scenes/Layers.jsx';
-import Memory from '../scenes/Memory.jsx';
 import Spikes from '../scenes/Spikes.jsx';
 import Stepper from '../scenes/Stepper.jsx';
 import type { SceneName } from '../data/scenes';
@@ -20,7 +19,6 @@ const soon = { rootMargin: '300px' };
   {name === 'chip' && <Chip client:visible={soon} />}
   {name === 'satellites' && <Constellation client:visible={soon} />}
   {name === 'alignment' && <Layers client:visible={soon} />}
-  {name === 'memory' && <Memory client:visible={soon} />}
   {name === 'spikes' && <Spikes client:visible={soon} />}
   {name === 'stepper' && <Stepper client:visible={soon} />}
 </div>

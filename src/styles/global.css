@@ -643,7 +643,12 @@ main {
   }
 }
 .links a {
-  display: block;
+  --mark-size: 5.5rem; /* size of the ink mark */
+  --press: 0.42s; /* how long the ink takes to land */
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 10.5rem;
   padding: 1rem 1.125rem;
   border-radius: var(--radius-sm);
   background: var(--soft);
@@ -652,12 +657,79 @@ main {
     background-color 0.3s var(--ease),
     transform 0.2s var(--ease);
 }
-.links a:hover {
-  background: var(--btn-bg);
-  color: var(--btn-ink);
+.links a.pressing {
+  animation: take-press var(--press);
 }
-.links a:hover small {
-  color: inherit;
+.ink-defs {
+  position: absolute;
+}
+/* A faint ring shows where the stamp goes. */
+.stamp-spot {
+  position: absolute;
+  top: 1rem;
+  right: 1.125rem;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stamp-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--mute);
+  border-radius: inherit;
+  opacity: 0.35;
+  transition: opacity 0.3s var(--ease);
+}
+.inked .stamp-spot::before {
+  opacity: 0;
+}
+.ink {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s 0.25s var(--ease); /* the mark fades after the pointer leaves */
+}
+.inked .ink {
+  opacity: 1;
+  transition: none;
+}
+.pressing .ink {
+  animation: ink-lands var(--press) cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  rotate: var(--tilt, -8deg);
+  color: light-dark(#2f4a54, var(--powder));
+}
+/* The ink lands like the postmark on a postcard, and the box gives a little under it. */
+@keyframes ink-lands {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+@keyframes take-press {
+  45% {
+    transform: translateY(0.125rem) scale(0.985);
+  }
+}
+/* One box per row on phones: the mark sits beside the text. */
+@container (max-width: 439.98px) {
+  .links a {
+    --mark-size: 4.75rem;
+    align-items: center;
+    min-height: 6.75rem;
+    padding-right: calc(var(--mark-size) + 1.5rem);
+  }
+  .stamp-spot {
+    top: calc(50% - var(--mark-size) / 2);
+    right: 1rem;
+  }
 }
 .links small {
   display: block;
@@ -1362,14 +1434,6 @@ article.postcard {
 }
 .about-top .scene {
   height: 100%;
-}
-/* A scene that fills a whole panel. */
-.scene-band {
-  padding: 0;
-  overflow: hidden;
-}
-.scene-band .scene {
-  height: clamp(18rem, 38cqw, 80svh);
 }
 .nogl {
   color: var(--mute);

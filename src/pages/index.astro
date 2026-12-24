@@ -10,7 +10,6 @@ import Projects from '../components/Projects.astro';
 import Photography from '../components/Photography.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
-import Scene from '../components/Scene.astro';
 ---
 <Base>
   {/* Paint once the decks are parsed, so a stamp or postcard returning from its page has somewhere to land. */}
@@ -24,7 +23,6 @@ import Scene from '../components/Scene.astro';
     <span id="deck-parsed" hidden></span>
     <Photography />
     <Education />
-    <div class="band scene-band"><Scene name="memory" /></div>
     <Contact />
   </main>
 </Base>
