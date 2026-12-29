@@ -41,21 +41,22 @@ export const education = [
     school: 'Carnegie Mellon University',
     degree: 'M.S. Electrical and Computer Engineering · May 2027',
     courses:
-      'Digital Integrated Circuits Design, Computer Architecture, Storage Systems, Computer Networks, Embedded Real-Time Systems, Reconfigurable Logic',
+      'Digital Integrated Circuit Design, Modern Computer Architecture, Neuromorphic Computer Architecture, Storage Systems, Embedded Real-Time Systems, Reconfigurable Logic',
   },
   {
     school: 'UC Santa Barbara',
     degree: 'B.S. Computer Science · June 2025',
-    courses: 'Operating Systems, Parallel Computing, Compilers, Digital Logic Design',
+    courses:
+      'Operating Systems, Parallel Computing, Compilers, Data Structures and Algorithms, Computer Networks, Digital Logic Design',
   },
 ];
 
 export const skills = [
-  { area: 'Languages', items: 'C++, C, Python, C#, TypeScript, JavaScript, SQL, Bash, SystemVerilog, MIPS/x86 assembly' },
-  { area: 'Systems', items: 'Linux, FUSE, AWS S3, DynamoDB, .NET, Angular, Docker, CI/CD' },
-  { area: 'Embedded', items: 'STM32, Teensy, CAN, SPI, I2C, UART, SCPI, RTOS, Raspberry Pi, Ultra96' },
-  { area: 'EDA', items: 'Cadence Virtuoso, Spectre, SystemVerilog, DRC/LVS, parasitic extraction, PVT analysis, gem5, McPAT' },
-  { area: 'Fab', items: 'CMOS, 6T SRAM, photolithography, thin-film deposition' },
+  { area: 'Languages', items: 'C++, C, Python, C#, TypeScript, JavaScript, SQL, Bash, Tcl, SystemVerilog, MIPS/x86 assembly' },
+  { area: 'Systems', items: 'Linux, FUSE, AWS S3, DynamoDB, CUDA, OpenMP, OpenCV, .NET, Angular, Docker, CI/CD' },
+  { area: 'Embedded', items: 'STM32, Teensy, Arduino, CAN, SPI, I2C, UART, SCPI, RTOS, Raspberry Pi, Ultra96' },
+  { area: 'EDA', items: 'Cadence Virtuoso, Layout XL, Spectre X/FX, Vitis HLS, SystemVerilog, DRC/LVS, parasitic extraction, PVT analysis, gem5, McPAT' },
+  { area: 'Fab', items: 'CMOS, 6T SRAM, DRAM, NAND flash, photolithography, thin-film deposition' },
   { area: 'Lab', items: 'HIL test rigs, oscilloscope, multimeter' },
   { area: 'Tools', items: 'Git, GDB, CMake, automated test (ATE)' },
 ];
